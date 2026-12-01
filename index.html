@@ -4,68 +4,183 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="google-site-verification" content="google2650d5abb616597e" />
-<title>Furness Model Calculator | Engineer Francis KN</title>
-<meta name="description" content="Free interactive Furness Model calculator for transportation planning by Engineer Francis KN. Input base trip matrix and forecast productions/attractions to generate balanced future trip distribution with full iteration steps, factors, and controlled rounding." />
-<meta name="keywords" content="Furness model, trip distribution, transportation modelling, doubly constrained gravity model, traffic analysis zones, ECE 3211, Engineer Francis KN" />
+<title>Furness Model Calculator | Structural Engineer Francis K</title>
+<meta name="description" content="Free interactive Furness Model calculator for transportation planning by Engineer Francis KN. Base trip matrix + forecast productions/attractions → balanced future trip distribution with full iteration steps, factors, and controlled rounding." />
+<meta name="keywords" content="Furness model, trip distribution, transportation modelling, doubly constrained gravity model, traffic analysis zones, Engineer Francis KN" />
 <meta name="author" content="Engineer Francis KN" />
 <style>
 /* ============================================================
-   THEME — Sky Blue / Black / White · Mathematical Physics Aesthetic
+   BRIGHT SKY-BLUE THEME · TRANSPORT ANIMATIONS · ENGINEER FRANCIS KN
    ============================================================ */
 :root {
-  --sky: #38bdf8;
-  --sky-light: #7dd3fc;
-  --sky-dark: #0ea5e9;
-  --sky-deep: #0284c7;
-  --black: #0a0f1c;
-  --black-2: #101829;
-  --black-3: #1a2540;
-  --white: #ffffff;
-  --white-soft: #f1f5f9;
-  --white-muted: #cbd5e1;
-  --gray: #64748b;
-  --good: #22c55e;
-  --warn: #f59e0b;
-  --bad: #ef4444;
-  --glow: 0 0 20px rgba(56, 189, 248, 0.3);
-  --glow-strong: 0 0 40px rgba(56, 189, 248, 0.5);
+  --sky:        #0ea5e9;
+  --sky-bright: #38bdf8;
+  --sky-light:  #7dd3fc;
+  --sky-pale:   #bae6fd;
+  --sky-deep:   #0284c7;
+  --sky-dark:   #075985;
+  --white:      #ffffff;
+  --off-white:  #f0f9ff;
+  --black:      #0a0f1c;
+  --gray:       #334155;
+  --good:       #16a34a;
+  --warn:       #f59e0b;
+  --bad:        #dc2626;
+  --glow:       0 0 25px rgba(56, 189, 248, 0.6);
+  --glow-strong:0 0 50px rgba(56, 189, 248, 0.8);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+html { scroll-behavior: smooth; }
+
 body {
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  background: var(--black);
-  color: var(--white);
+  background: linear-gradient(180deg, var(--sky-pale) 0%, var(--off-white) 30%, var(--white) 100%);
+  color: var(--black);
   line-height: 1.6;
   min-height: 100vh;
   overflow-x: hidden;
-  background-image:
-    radial-gradient(circle at 20% 10%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 80% 90%, rgba(56, 189, 248, 0.06) 0%, transparent 40%),
-    linear-gradient(180deg, var(--black) 0%, var(--black-2) 100%);
+  position: relative;
 }
 
-/* Animated grid background (physics graph paper feel) */
-body::before {
-  content: '';
+/* ============================================================
+   BACKGROUND LAYER 1 — ENDLESS MOVING ROAD (horizontal)
+   ============================================================ */
+.road-horizontal {
   position: fixed;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
-  pointer-events: none;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  background: linear-gradient(180deg, #374151 0%, #1f2937 50%, #111827 100%);
   z-index: 0;
-  animation: gridDrift 20s linear infinite;
+  overflow: hidden;
+  border-top: 4px solid var(--sky-bright);
+  box-shadow: 0 -4px 20px rgba(56, 189, 248, 0.5);
+}
+.road-horizontal::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 200%;
+  height: 6px;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(90deg,
+    #fbbf24 0px, #fbbf24 60px,
+    transparent 60px, transparent 120px);
+  animation: roadMove 2s linear infinite;
+  box-shadow: 0 0 10px #fbbf24;
+}
+@keyframes roadMove {
+  0% { transform: translate(0, -50%); }
+  100% { transform: translate(-120px, -50%); }
 }
 
-@keyframes gridDrift {
-  0% { transform: translate(0, 0); }
-  100% { transform: translate(40px, 40px); }
+/* ============================================================
+   BACKGROUND LAYER 2 — VERTICAL ROADS (left & right)
+   ============================================================ */
+.road-vertical {
+  position: fixed;
+  top: 0;
+  width: 50px;
+  height: 100%;
+  background: linear-gradient(90deg, #374151, #1f2937, #111827);
+  z-index: 0;
+  overflow: hidden;
+}
+.road-vertical.left  { left: 0;  border-right: 3px solid var(--sky-bright); }
+.road-vertical.right { right: 0; border-left:  3px solid var(--sky-bright); }
+.road-vertical::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 200%;
+  width: 6px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(180deg,
+    #fbbf24 0px, #fbbf24 60px,
+    transparent 60px, transparent 120px);
+  animation: roadMoveV 2s linear infinite;
+}
+.road-vertical.right::before { animation-direction: reverse; }
+@keyframes roadMoveV {
+  0% { transform: translate(-50%, 0); }
+  100% { transform: translate(-50%, -120px); }
 }
 
-/* Floating math symbols */
+/* ============================================================
+   BACKGROUND LAYER 3 — ANIMATED TREE WITH FALLING CARS
+   ============================================================ */
+.tree-scene {
+  position: fixed;
+  top: 60px;
+  right: 90px;
+  width: 220px;
+  height: 260px;
+  z-index: 0;
+  pointer-events: none;
+}
+/* Trunk */
+.tree-trunk {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 110px;
+  background: linear-gradient(90deg, #78350f, #92400e, #78350f);
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+/* Canopy */
+.tree-canopy {
+  position: absolute;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 170px;
+  background: radial-gradient(circle at 40% 40%, #4ade80, #16a34a 60%, #15803d);
+  border-radius: 50% 50% 45% 55% / 60% 55% 45% 40%;
+  box-shadow:
+    inset -10px -10px 30px rgba(0,0,0,0.2),
+    inset 10px 10px 30px rgba(255,255,255,0.2),
+    0 0 40px rgba(34, 197, 94, 0.4);
+  animation: canopySway 4s ease-in-out infinite;
+}
+@keyframes canopySway {
+  0%, 100% { transform: translateX(-50%) rotate(-2deg); }
+  50%      { transform: translateX(-50%) rotate(2deg); }
+}
+/* Falling cars */
+.falling-cars {
+  position: absolute;
+  top: 80px;
+  left: 0;
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.falling-car {
+  position: absolute;
+  font-size: 1.6rem;
+  animation: carFall linear infinite;
+  filter: drop-shadow(0 0 6px rgba(56,189,248,0.8));
+}
+@keyframes carFall {
+  0%   { transform: translateY(-10px) rotate(0deg);   opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(200px) rotate(360deg); opacity: 0; }
+}
+
+/* ============================================================
+   BACKGROUND LAYER 4 — FLOATING TRAFFIC SYMBOLS
+   ============================================================ */
 .floating-symbols {
   position: fixed;
   inset: 0;
@@ -75,120 +190,178 @@ body::before {
 }
 .floating-symbols span {
   position: absolute;
-  color: rgba(56, 189, 248, 0.08);
+  color: rgba(14, 165, 233, 0.15);
   font-family: 'Georgia', serif;
   font-size: 3rem;
   font-weight: 700;
   animation: floatUp linear infinite;
 }
 @keyframes floatUp {
-  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
+  0%   { transform: translateY(0) rotate(0deg);     opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
   100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
 }
 
 /* ============================================================
-   HEADER — 3D Cube Branding
+   BACKGROUND LAYER 5 — ANIMATED CLOUDS
+   ============================================================ */
+.cloud {
+  position: fixed;
+  background: var(--white);
+  border-radius: 100px;
+  opacity: 0.7;
+  z-index: 0;
+  filter: blur(1px);
+  box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+}
+.cloud::before, .cloud::after {
+  content: '';
+  position: absolute;
+  background: var(--white);
+  border-radius: 100px;
+}
+.cloud.c1 {
+  width: 120px; height: 40px; top: 80px;
+  animation: cloudMove 40s linear infinite;
+}
+.cloud.c1::before { width: 60px; height: 60px; top: -25px; left: 15px; }
+.cloud.c1::after  { width: 50px; height: 50px; top: -20px; left: 60px; }
+.cloud.c2 {
+  width: 100px; height: 35px; top: 180px;
+  animation: cloudMove 55s linear infinite;
+  animation-delay: -20s;
+}
+.cloud.c2::before { width: 50px; height: 50px; top: -20px; left: 12px; }
+.cloud.c2::after  { width: 40px; height: 40px; top: -15px; left: 50px; }
+.cloud.c3 {
+  width: 140px; height: 45px; top: 280px;
+  animation: cloudMove 70s linear infinite;
+  animation-delay: -40s;
+}
+.cloud.c3::before { width: 70px; height: 70px; top: -30px; left: 20px; }
+.cloud.c3::after  { width: 55px; height: 55px; top: -22px; left: 70px; }
+@keyframes cloudMove {
+  0%   { transform: translateX(-200px); }
+  100% { transform: translateX(100vw); }
+}
+
+/* ============================================================
+   HEADER — Bright, big, transport-themed
    ============================================================ */
 header {
   position: relative;
-  z-index: 2;
+  z-index: 5;
   text-align: center;
   padding: 40px 20px 30px;
+  background: linear-gradient(135deg, var(--sky) 0%, var(--sky-bright) 50%, var(--sky-light) 100%);
+  border-bottom: 6px solid var(--sky-deep);
+  box-shadow: 0 10px 30px rgba(14, 165, 233, 0.4);
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg,
+      transparent, transparent 20px,
+      rgba(255,255,255,0.08) 20px, rgba(255,255,255,0.08) 40px);
+  animation: headerStripe 8s linear infinite;
+}
+@keyframes headerStripe {
+  0%   { background-position: 0 0; }
+  100% { background-position: 80px 80px; }
 }
 
-.cube-wrapper {
+.header-cube-wrap {
   display: inline-block;
-  perspective: 800px;
-  margin-bottom: 18px;
+  perspective: 1000px;
+  margin-bottom: 16px;
 }
-
-.cube {
-  width: 100px;
-  height: 100px;
+.header-cube {
+  width: 110px;
+  height: 110px;
   position: relative;
   transform-style: preserve-3d;
-  animation: cubeSpin 12s linear infinite;
+  animation: cubeSpin 14s linear infinite;
 }
-
 @keyframes cubeSpin {
-  0% { transform: rotateX(-20deg) rotateY(0deg); }
-  100% { transform: rotateX(-20deg) rotateY(360deg); }
+  0%   { transform: rotateX(-15deg) rotateY(0deg); }
+  100% { transform: rotateX(-15deg) rotateY(360deg); }
 }
-
-.face {
+.header-cube .face {
   position: absolute;
-  width: 100px;
-  height: 100px;
-  border: 2px solid var(--sky);
-  background: rgba(56, 189, 248, 0.08);
-  box-shadow: var(--glow) inset, var(--glow);
+  width: 110px;
+  height: 110px;
+  border: 3px solid var(--white);
+  background: rgba(255,255,255,0.15);
+  box-shadow: inset 0 0 30px rgba(255,255,255,0.4), 0 0 30px rgba(255,255,255,0.6);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Georgia', serif;
-  font-size: 1.4rem;
-  color: var(--sky-light);
-  font-weight: 700;
-  text-shadow: var(--glow);
+  font-size: 2rem;
+  color: var(--white);
+  text-shadow: 0 0 15px rgba(255,255,255,0.9);
+  backdrop-filter: blur(4px);
 }
-.face.front  { transform: translateZ(50px); }
-.face.back   { transform: rotateY(180deg) translateZ(50px); }
-.face.right  { transform: rotateY(90deg) translateZ(50px); }
-.face.left   { transform: rotateY(-90deg) translateZ(50px); }
-.face.top    { transform: rotateX(90deg) translateZ(50px); }
-.face.bottom { transform: rotateX(-90deg) translateZ(50px); }
+.header-cube .face.front  { transform: translateZ(55px); }
+.header-cube .face.back   { transform: rotateY(180deg) translateZ(55px); }
+.header-cube .face.right  { transform: rotateY(90deg) translateZ(55px); }
+.header-cube .face.left   { transform: rotateY(-90deg) translateZ(55px); }
+.header-cube .face.top    { transform: rotateX(90deg) translateZ(55px); }
+.header-cube .face.bottom { transform: rotateX(-90deg) translateZ(55px); }
 
 header h1 {
-  font-size: clamp(1.5rem, 5vw, 2.4rem);
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  background: linear-gradient(135deg, var(--white), var(--sky-light), var(--sky));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  position: relative;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: -1px;
+  text-shadow: 0 4px 0 var(--sky-deep), 0 8px 20px rgba(0,0,0,0.2);
   margin-bottom: 6px;
 }
-
 header .subtitle {
-  color: var(--sky-light);
-  font-size: 0.95rem;
-  font-weight: 500;
+  position: relative;
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 600;
   letter-spacing: 0.5px;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.2);
 }
-
 header .brand {
-  margin-top: 14px;
+  position: relative;
+  margin-top: 16px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(56, 189, 248, 0.04));
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  padding: 8px 18px;
+  background: var(--white);
+  border: 3px solid var(--sky-deep);
+  padding: 8px 20px;
   border-radius: 999px;
   font-size: 0.85rem;
-  color: var(--white-soft);
-  box-shadow: var(--glow);
+  color: var(--sky-dark);
+  box-shadow: 0 6px 0 var(--sky-deep), 0 10px 20px rgba(0,0,0,0.2);
   flex-wrap: wrap;
   justify-content: center;
+  font-weight: 700;
 }
-header .brand strong { color: var(--sky-light); }
+header .brand strong { color: var(--sky-deep); }
 header .brand .phone {
   color: var(--sky);
   font-family: 'Consolas', monospace;
   letter-spacing: 1px;
-  font-weight: 700;
+  font-weight: 800;
 }
 header .brand .dot {
-  width: 8px; height: 8px; border-radius: 50%;
+  width: 10px; height: 10px; border-radius: 50%;
   background: var(--good);
-  box-shadow: 0 0 10px var(--good);
-  animation: pulse 2s infinite;
+  box-shadow: 0 0 15px var(--good);
+  animation: pulse 1.5s infinite;
 }
 @keyframes pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(1.3); }
+  50%      { opacity: 0.5; transform: scale(1.4); }
 }
 
 /* ============================================================
@@ -196,73 +369,69 @@ header .brand .dot {
    ============================================================ */
 main {
   position: relative;
-  z-index: 2;
+  z-index: 5;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 10px 16px 60px;
+  padding: 30px 16px 140px;
 }
 
 /* ============================================================
-   3D CUBE CARDS (box-shadow stacked look)
+   BRIGHT 3D CUBE CARDS
    ============================================================ */
 .cube-card {
   position: relative;
-  background: linear-gradient(145deg, var(--black-3), var(--black-2));
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  border-radius: 16px;
-  padding: 24px;
-  margin-bottom: 26px;
+  background: var(--white);
+  border: 3px solid var(--sky-bright);
+  border-radius: 18px;
+  padding: 26px;
+  margin-bottom: 30px;
   box-shadow:
-    0 0 0 1px rgba(56, 189, 248, 0.1),
-    8px 8px 0 0 rgba(56, 189, 248, 0.15),
-    16px 16px 0 0 rgba(56, 189, 248, 0.08),
-    0 20px 40px rgba(0, 0, 0, 0.5),
-    0 0 30px rgba(56, 189, 248, 0.08);
+    0 8px 0 var(--sky),
+    0 16px 0 rgba(56, 189, 248, 0.4),
+    0 24px 40px rgba(14, 165, 233, 0.3),
+    0 0 40px rgba(56, 189, 248, 0.2);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-
 .cube-card:hover {
-  transform: translate(-2px, -2px);
+  transform: translate(-3px, -3px);
   box-shadow:
-    0 0 0 1px rgba(56, 189, 248, 0.2),
-    10px 10px 0 0 rgba(56, 189, 248, 0.2),
-    20px 20px 0 0 rgba(56, 189, 248, 0.1),
-    0 24px 50px rgba(0, 0, 0, 0.6),
-    0 0 40px rgba(56, 189, 248, 0.15);
+    0 11px 0 var(--sky),
+    0 22px 0 rgba(56, 189, 248, 0.4),
+    0 32px 50px rgba(14, 165, 233, 0.4),
+    0 0 60px rgba(56, 189, 248, 0.4);
 }
 
-/* Card header with math label */
 .card-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px dashed rgba(56, 189, 248, 0.25);
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 3px dashed var(--sky-pale);
 }
 .card-num {
-  width: 38px; height: 38px;
+  width: 44px; height: 44px;
   display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(145deg, var(--sky), var(--sky-dark));
-  color: var(--black);
-  border-radius: 10px;
-  font-weight: 800;
-  font-size: 1rem;
-  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.4), inset 0 -2px 0 rgba(0,0,0,0.2);
+  background: linear-gradient(145deg, var(--sky-bright), var(--sky));
+  color: var(--white);
+  border-radius: 12px;
+  font-weight: 900;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 0 var(--sky-deep), 0 6px 12px rgba(14, 165, 233, 0.4);
   flex-shrink: 0;
 }
 .card-header h2 {
-  font-size: 1.1rem;
-  color: var(--white);
-  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--sky-dark);
+  font-weight: 800;
 }
 .card-header .math {
-  color: var(--sky-light);
+  color: var(--sky);
   font-family: 'Georgia', serif;
   font-style: italic;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   margin-left: auto;
-  opacity: 0.8;
+  font-weight: 600;
 }
 
 /* ============================================================
@@ -271,197 +440,184 @@ main {
 label {
   display: block;
   font-size: 0.8rem;
-  color: var(--sky-light);
+  color: var(--sky-dark);
   margin-bottom: 6px;
-  font-weight: 600;
-  letter-spacing: 0.3px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
 }
-
 input[type="number"] {
   width: 100%;
-  padding: 10px 12px;
-  border-radius: 8px;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  background: var(--black);
-  color: var(--white);
-  font-size: 0.95rem;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 3px solid var(--sky-pale);
+  background: var(--off-white);
+  color: var(--black);
+  font-size: 1rem;
   font-family: 'Consolas', monospace;
+  font-weight: 700;
   transition: all 0.2s;
-  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
 }
 input[type="number"]:focus {
   outline: none;
-  border-color: var(--sky);
-  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3), 0 0 0 3px rgba(56, 189, 248, 0.2), var(--glow);
+  border-color: var(--sky-bright);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2), 0 0 20px rgba(56, 189, 248, 0.4);
 }
 
-.row {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-.row > div { flex: 1; min-width: 140px; }
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.row { display: flex; gap: 16px; flex-wrap: wrap; }
+.row > div { flex: 1; min-width: 150px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
 
 /* ============================================================
-   BUTTONS — 3D pressable
+   3D PRESSABLE BUTTONS
    ============================================================ */
 button {
   position: relative;
-  background: linear-gradient(145deg, var(--sky), var(--sky-dark));
-  color: var(--black);
+  background: linear-gradient(145deg, var(--sky-bright), var(--sky));
+  color: var(--white);
   border: none;
-  padding: 12px 22px;
-  border-radius: 10px;
-  font-weight: 800;
+  padding: 14px 26px;
+  border-radius: 12px;
+  font-weight: 900;
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   letter-spacing: 0.5px;
-  box-shadow: 0 4px 0 var(--sky-deep), 0 8px 16px rgba(56, 189, 248, 0.3);
+  box-shadow: 0 6px 0 var(--sky-deep), 0 10px 20px rgba(14, 165, 233, 0.4);
   transition: all 0.1s;
   text-transform: uppercase;
 }
 button:hover {
-  background: linear-gradient(145deg, var(--sky-light), var(--sky));
-  box-shadow: 0 4px 0 var(--sky-deep), 0 8px 24px rgba(56, 189, 248, 0.5), var(--glow);
+  background: linear-gradient(145deg, var(--sky-light), var(--sky-bright));
+  box-shadow: 0 6px 0 var(--sky-deep), 0 12px 30px rgba(56, 189, 248, 0.6), var(--glow);
 }
 button:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--sky-deep), 0 4px 8px rgba(56, 189, 248, 0.3);
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--sky-deep), 0 6px 12px rgba(14, 165, 233, 0.4);
 }
 button.secondary {
-  background: linear-gradient(145deg, var(--black-3), var(--black-2));
-  color: var(--sky-light);
-  border: 1px solid rgba(56, 189, 248, 0.4);
-  box-shadow: 0 4px 0 rgba(0,0,0,0.5), 0 8px 16px rgba(0,0,0,0.3);
+  background: linear-gradient(145deg, var(--white), var(--off-white));
+  color: var(--sky-dark);
+  border: 3px solid var(--sky-bright);
+  box-shadow: 0 6px 0 var(--sky), 0 10px 20px rgba(14, 165, 233, 0.3);
 }
 button.secondary:hover {
-  background: linear-gradient(145deg, var(--black-2), var(--black-3));
-  box-shadow: 0 4px 0 rgba(0,0,0,0.5), 0 8px 24px rgba(56, 189, 248, 0.2);
+  background: var(--off-white);
+  box-shadow: 0 6px 0 var(--sky), 0 12px 30px rgba(56, 189, 248, 0.5);
 }
 button.secondary:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 rgba(0,0,0,0.5);
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--sky);
 }
-button.danger { background: linear-gradient(145deg, #ef4444, #dc2626); color: white; box-shadow: 0 4px 0 #991b1b; }
-button.danger:hover { box-shadow: 0 4px 0 #991b1b, 0 8px 24px rgba(239, 68, 68, 0.5); }
 
-.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 20px; }
 
 /* ============================================================
-   TABLES — Matrix display
+   TABLES — Bright matrix display
    ============================================================ */
-.matrix-wrap { overflow-x: auto; margin-top: 10px; padding-bottom: 6px; }
+.matrix-wrap { overflow-x: auto; margin-top: 12px; padding-bottom: 8px; }
 
 table {
   border-collapse: separate;
   border-spacing: 0;
   margin: 0 auto;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-family: 'Consolas', monospace;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2), 0 8px 20px rgba(0,0,0,0.4);
+  box-shadow: 0 4px 0 var(--sky), 0 8px 16px rgba(14, 165, 233, 0.3);
 }
 th, td {
-  border-right: 1px solid rgba(56, 189, 248, 0.15);
-  border-bottom: 1px solid rgba(56, 189, 248, 0.15);
-  padding: 8px 12px;
+  border-right: 1px solid var(--sky-pale);
+  border-bottom: 1px solid var(--sky-pale);
+  padding: 10px 14px;
   text-align: right;
-  min-width: 72px;
+  min-width: 76px;
   transition: background 0.2s;
+  font-weight: 700;
 }
 th {
-  background: linear-gradient(145deg, var(--black-3), var(--black-2));
-  color: var(--sky-light);
-  font-weight: 700;
+  background: linear-gradient(145deg, var(--sky), var(--sky-bright));
+  color: var(--white);
+  font-weight: 900;
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 th.row-label, td.row-label {
-  background: linear-gradient(145deg, var(--black-2), var(--black-3));
-  color: var(--sky);
-  font-weight: 700;
+  background: linear-gradient(145deg, var(--sky-pale), var(--sky-light));
+  color: var(--sky-dark);
+  font-weight: 900;
   text-align: left;
 }
-td { background: rgba(10, 15, 28, 0.6); color: var(--white-soft); }
-tbody tr:hover td { background: rgba(56, 189, 248, 0.08); }
-tr.total-row td, tr.total-col td {
-  background: linear-gradient(145deg, rgba(56, 189, 248, 0.15), rgba(56, 189, 248, 0.05));
-  color: var(--sky-light);
-  font-weight: 800;
+td { background: var(--white); color: var(--black); }
+tbody tr:hover td { background: var(--off-white); }
+tr.total-row td {
+  background: linear-gradient(145deg, var(--sky-light), var(--sky-pale));
+  color: var(--sky-dark);
+  font-weight: 900;
 }
 
 /* ============================================================
-   BADGES & STATUS
+   BADGES
    ============================================================ */
 .badge {
   display: inline-block;
-  padding: 2px 10px;
+  padding: 3px 12px;
   border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 900;
   font-family: 'Consolas', monospace;
 }
-.badge.good { background: rgba(34, 197, 94, 0.15); color: var(--good); box-shadow: 0 0 10px rgba(34, 197, 94, 0.3); }
-.badge.warn { background: rgba(245, 158, 11, 0.15); color: var(--warn); box-shadow: 0 0 10px rgba(245, 158, 11, 0.3); }
-.badge.bad  { background: rgba(239, 68, 68, 0.15);  color: var(--bad);  box-shadow: 0 0 10px rgba(239, 68, 68, 0.3); }
+.badge.good { background: rgba(22, 163, 74, 0.15); color: var(--good); box-shadow: 0 0 12px rgba(22, 163, 74, 0.4); }
+.badge.warn { background: rgba(245, 158, 11, 0.15); color: var(--warn); box-shadow: 0 0 12px rgba(245, 158, 11, 0.4); }
+.badge.bad  { background: rgba(220, 38, 38, 0.15);  color: var(--bad);  box-shadow: 0 0 12px rgba(220, 38, 38, 0.4); }
 
 /* ============================================================
    ITERATION BLOCKS
    ============================================================ */
 .iter-block {
   position: relative;
-  border-left: 3px solid var(--sky);
-  padding: 16px 0 16px 18px;
-  margin: 20px 0;
-  background: linear-gradient(90deg, rgba(56, 189, 248, 0.05), transparent);
-  border-radius: 0 10px 10px 0;
+  border-left: 5px solid var(--sky-bright);
+  padding: 18px 0 18px 22px;
+  margin: 24px 0;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.08), transparent);
+  border-radius: 0 12px 12px 0;
 }
-.iter-block.row-step { border-left-color: var(--sky-light); }
-.iter-block.col-step { border-left-color: var(--sky-dark); }
+.iter-block.row-step { border-left-color: var(--sky-dark); }
+.iter-block.col-step { border-left-color: var(--sky); }
 
 .iter-title {
-  font-weight: 800;
-  font-size: 0.95rem;
-  margin-bottom: 8px;
-  color: var(--sky-light);
+  font-weight: 900;
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: var(--sky-dark);
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
-.iter-title .iter-badge {
-  background: var(--sky);
-  color: var(--black);
-  padding: 2px 10px;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 800;
-}
 
 h3 {
-  margin: 16px 0 8px;
-  font-size: 0.9rem;
-  color: var(--sky-light);
-  font-weight: 700;
+  margin: 18px 0 10px;
+  font-size: 0.95rem;
+  color: var(--sky-dark);
+  font-weight: 900;
   letter-spacing: 0.3px;
 }
 h3 .formula {
   font-family: 'Georgia', serif;
   font-style: italic;
   color: var(--sky);
-  font-weight: 500;
-  font-size: 0.85rem;
+  font-weight: 600;
+  font-size: 0.9rem;
 }
 
-.note { font-size: 0.82rem; color: var(--white-muted); margin: 8px 0; }
-.note b { color: var(--sky-light); }
-.error   { color: var(--bad);  font-weight: 700; margin-top: 10px; padding: 10px; background: rgba(239,68,68,0.1); border-radius: 8px; border-left: 3px solid var(--bad); }
-.success { color: var(--good); font-weight: 700; margin-top: 10px; padding: 10px; background: rgba(34,197,94,0.1); border-radius: 8px; border-left: 3px solid var(--good); }
+.note { font-size: 0.85rem; color: var(--gray); margin: 10px 0; }
+.note b { color: var(--sky-dark); }
+.error   { color: var(--bad);  font-weight: 700; margin-top: 12px; padding: 12px; background: rgba(220,38,38,0.1); border-radius: 10px; border-left: 5px solid var(--bad); }
+.success { color: var(--good); font-weight: 700; margin-top: 12px; padding: 12px; background: rgba(22,163,74,0.1); border-radius: 10px; border-left: 5px solid var(--good); }
 
 .hidden { display: none; }
 .mono { font-family: 'Consolas', monospace; }
@@ -471,79 +627,93 @@ h3 .formula {
    ============================================================ */
 footer {
   position: relative;
-  z-index: 2;
+  z-index: 5;
   text-align: center;
-  padding: 30px 20px;
-  border-top: 1px solid rgba(56, 189, 248, 0.15);
-  margin-top: 20px;
+  padding: 30px 20px 120px;
+  background: linear-gradient(180deg, transparent, rgba(14, 165, 233, 0.05));
 }
 footer .brand-line {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: rgba(56, 189, 248, 0.05);
-  padding: 10px 22px;
+  background: var(--white);
+  padding: 12px 26px;
   border-radius: 999px;
-  border: 1px solid rgba(56, 189, 248, 0.2);
-  margin-bottom: 10px;
+  border: 3px solid var(--sky-bright);
+  box-shadow: 0 6px 0 var(--sky), 0 10px 20px rgba(14, 165, 233, 0.3);
+  margin-bottom: 12px;
   flex-wrap: wrap;
   justify-content: center;
+  font-weight: 700;
+  color: var(--sky-dark);
 }
 footer .brand-line strong { color: var(--sky); }
-footer .brand-line .phone { color: var(--sky-light); font-family: 'Consolas', monospace; font-weight: 700; letter-spacing: 1px; }
-footer .copy { color: var(--gray); font-size: 0.78rem; margin-top: 8px; }
-
-/* ============================================================
-   LOADING / SPINNER
-   ============================================================ */
-.spinner {
-  display: inline-block;
-  width: 16px; height: 16px;
-  border: 2px solid rgba(56, 189, 248, 0.3);
-  border-top-color: var(--sky);
-  border-radius: 50%;
-  animation: spin 0.6s linear infinite;
-  vertical-align: middle;
-  margin-right: 8px;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
+footer .brand-line .phone { color: var(--sky-deep); font-family: 'Consolas', monospace; font-weight: 900; letter-spacing: 1px; }
+footer .copy { color: var(--sky-dark); font-size: 0.8rem; margin-top: 8px; font-weight: 600; }
 
 /* ============================================================
    RESPONSIVE
    ============================================================ */
+@media (max-width: 900px) {
+  .tree-scene { display: none; }
+}
 @media (max-width: 600px) {
-  .cube-card { padding: 18px; box-shadow: 0 0 0 1px rgba(56,189,248,0.1), 5px 5px 0 rgba(56,189,248,0.15), 10px 10px 0 rgba(56,189,248,0.08), 0 15px 30px rgba(0,0,0,0.5); }
+  .cube-card { padding: 20px; box-shadow: 0 5px 0 var(--sky), 0 10px 0 rgba(56,189,248,0.4), 0 15px 30px rgba(14,165,233,0.3); }
   .card-header .math { display: none; }
-  th, td { padding: 6px 8px; min-width: 56px; font-size: 0.78rem; }
-  header { padding: 28px 14px 20px; }
-  .cube { width: 70px; height: 70px; }
-  .face { width: 70px; height: 70px; font-size: 1rem; }
-  .face.front { transform: translateZ(35px); }
-  .face.back { transform: rotateY(180deg) translateZ(35px); }
-  .face.right { transform: rotateY(90deg) translateZ(35px); }
-  .face.left { transform: rotateY(-90deg) translateZ(35px); }
-  .face.top { transform: rotateX(90deg) translateZ(35px); }
-  .face.bottom { transform: rotateX(-90deg) translateZ(35px); }
+  th, td { padding: 7px 9px; min-width: 58px; font-size: 0.78rem; }
+  header { padding: 30px 14px 22px; }
+  .header-cube { width: 80px; height: 80px; }
+  .header-cube .face { width: 80px; height: 80px; font-size: 1.5rem; }
+  .header-cube .face.front  { transform: translateZ(40px); }
+  .header-cube .face.back   { transform: rotateY(180deg) translateZ(40px); }
+  .header-cube .face.right  { transform: rotateY(90deg) translateZ(40px); }
+  .header-cube .face.left   { transform: rotateY(-90deg) translateZ(40px); }
+  .header-cube .face.top    { transform: rotateX(90deg) translateZ(40px); }
+  .header-cube .face.bottom { transform: rotateX(-90deg) translateZ(40px); }
+  .road-vertical { width: 30px; }
+  .road-horizontal { height: 70px; }
 }
 </style>
 </head>
 <body>
 
-<!-- Floating math symbols background -->
+<!-- ============================================================
+     BACKGROUND ANIMATIONS
+     ============================================================ -->
+<!-- Endless horizontal road at bottom -->
+<div class="road-horizontal"></div>
+
+<!-- Endless vertical roads left & right -->
+<div class="road-vertical left"></div>
+<div class="road-vertical right"></div>
+
+<!-- Animated tree with falling cars -->
+<div class="tree-scene">
+  <div class="tree-canopy"></div>
+  <div class="tree-trunk"></div>
+  <div class="falling-cars" id="fallingCars"></div>
+</div>
+
+<!-- Floating traffic/math symbols -->
 <div class="floating-symbols" id="floatSymbols"></div>
+
+<!-- Animated clouds -->
+<div class="cloud c1"></div>
+<div class="cloud c2"></div>
+<div class="cloud c3"></div>
 
 <!-- ============================================================
      HEADER
      ============================================================ -->
 <header>
-  <div class="cube-wrapper">
-    <div class="cube">
-      <div class="face front">∑</div>
-      <div class="face back">∫</div>
-      <div class="face right">π</div>
-      <div class="face left">Δ</div>
-      <div class="face top">√</div>
-      <div class="face bottom">∞</div>
+  <div class="header-cube-wrap">
+    <div class="header-cube">
+      <div class="face front">🚗</div>
+      <div class="face back">∑</div>
+      <div class="face right">🚦</div>
+      <div class="face left">∫</div>
+      <div class="face top">🚌</div>
+      <div class="face bottom">π</div>
     </div>
   </div>
   <h1>Furness Model Calculator</h1>
@@ -557,9 +727,7 @@ footer .copy { color: var(--gray); font-size: 0.78rem; margin-top: 8px; }
 
 <main>
 
-  <!-- ============================================================
-       SECTION 1 — MATRIX SETUP
-       ============================================================ -->
+  <!-- SECTION 1 — MATRIX SETUP -->
   <section class="cube-card" id="input-section">
     <div class="card-header">
       <div class="card-num">1</div>
@@ -581,14 +749,12 @@ footer .copy { color: var(--gray); font-size: 0.78rem; margin-top: 8px; }
       </div>
     </div>
     <div class="actions">
-      <button id="buildBtn">⟐ Build Input Tables</button>
+      <button id="buildBtn">🔧 Build Input Tables</button>
     </div>
     <p class="note">Rows = production zones · Columns = attraction zones. Enter the <b>base-year</b> trip matrix and the <b>forecast</b> trip ends.</p>
   </section>
 
-  <!-- ============================================================
-       SECTION 2 & 3 — DATA ENTRY
-       ============================================================ -->
+  <!-- SECTION 2 & 3 — DATA ENTRY -->
   <section class="cube-card hidden" id="data-section">
     <div class="card-header">
       <div class="card-num">2</div>
@@ -599,7 +765,7 @@ footer .copy { color: var(--gray); font-size: 0.78rem; margin-top: 8px; }
     <h3>Base Trip Matrix <span class="formula">T<sub>ij</sub></span></h3>
     <div class="matrix-wrap" id="baseMatrixWrap"></div>
 
-    <div class="grid-2" style="margin-top:24px">
+    <div class="grid-2" style="margin-top:26px">
       <div>
         <h3>Forecast Productions <span class="formula">P<sub>i</sub></span></h3>
         <div id="prodWrap"></div>
@@ -618,9 +784,7 @@ footer .copy { color: var(--gray); font-size: 0.78rem; margin-top: 8px; }
     <div id="validationMsg"></div>
   </section>
 
-  <!-- ============================================================
-       SECTION 4 — RESULTS
-       ============================================================ -->
+  <!-- SECTION 4 — RESULTS -->
   <section class="cube-card hidden" id="results-section">
     <div class="card-header">
       <div class="card-num">3</div>
@@ -632,9 +796,7 @@ footer .copy { color: var(--gray); font-size: 0.78rem; margin-top: 8px; }
     <div id="roundingBox"></div>
   </section>
 
-  <!-- ============================================================
-       SECTION 5 — ADVANTAGES / LIMITATIONS
-       ============================================================ -->
+  <!-- SECTION 5 — THEORY -->
   <section class="cube-card">
     <div class="card-header">
       <div class="card-num">4</div>
@@ -644,23 +806,23 @@ footer .copy { color: var(--gray); font-size: 0.78rem; margin-top: 8px; }
     <div class="grid-2">
       <div>
         <h3 style="color:var(--good)">✓ Advantages</h3>
-        <ul style="padding-left:20px; color:var(--white-soft); font-size:0.9rem;">
-          <li style="margin-bottom:10px"><b>Simple &amp; efficient</b> — needs only the base matrix and target totals; no deterrence-function calibration; converges in a few iterations.</li>
+        <ul style="padding-left:22px; color:var(--gray); font-size:0.92rem;">
+          <li style="margin-bottom:12px"><b>Simple &amp; efficient</b> — needs only the base matrix and target totals; no deterrence-function calibration; converges in a few iterations.</li>
           <li><b>Exact constraint satisfaction</b> — final matrix matches both forecast productions and attractions exactly, consistent with land-use forecasts.</li>
         </ul>
       </div>
       <div>
         <h3 style="color:var(--warn)">⚠ Limitations</h3>
-        <ul style="padding-left:20px; color:var(--white-soft); font-size:0.9rem;">
-          <li style="margin-bottom:10px"><b>Constant trip pattern assumed</b> — cannot reflect behaviour change, congestion, new roads, or policy; only rescales the existing pattern.</li>
+        <ul style="padding-left:22px; color:var(--gray); font-size:0.92rem;">
+          <li style="margin-bottom:12px"><b>Constant trip pattern assumed</b> — cannot reflect behaviour change, congestion, new roads, or policy; only rescales the existing pattern.</li>
           <li><b>Needs reliable base matrix &amp; consistent totals</b> — structural zeros stay zero; errors in base data propagate; total P must equal total A.</li>
         </ul>
       </div>
     </div>
-    <div class="note" style="margin-top:18px; padding-top:14px; border-top:1px dashed rgba(56,189,248,0.25)">
-      <b>Core formula:</b> <span class="mono" style="color:var(--sky)">T'<sub>ij</sub> = T<sub>ij</sub> · a<sub>i</sub> · b<sub>j</sub></span> &nbsp;where&nbsp;
-      <span class="mono" style="color:var(--sky)">a<sub>i</sub> = P<sub>i</sub> / Σ<sub>j</sub> T<sub>ij</sub></span> &nbsp;and&nbsp;
-      <span class="mono" style="color:var(--sky)">b<sub>j</sub> = A<sub>j</sub> / Σ<sub>i</sub> T<sub>ij</sub></span>
+    <div class="note" style="margin-top:18px; padding-top:16px; border-top:3px dashed var(--sky-pale)">
+      <b>Core formula:</b> <span class="mono" style="color:var(--sky-dark)">T'<sub>ij</sub> = T<sub>ij</sub> · a<sub>i</sub> · b<sub>j</sub></span> &nbsp;where&nbsp;
+      <span class="mono" style="color:var(--sky-dark)">a<sub>i</sub> = P<sub>i</sub> / Σ<sub>j</sub> T<sub>ij</sub></span> &nbsp;and&nbsp;
+      <span class="mono" style="color:var(--sky-dark)">b<sub>j</sub> = A<sub>j</sub> / Σ<sub>i</sub> T<sub>ij</sub></span>
     </div>
   </section>
 
@@ -672,35 +834,48 @@ footer .copy { color: var(--gray); font-size: 0.78rem; margin-top: 8px; }
     <span>·</span>
     <span class="phone">📞 0705455312</span>
   </div>
-  <p class="copy">Furness Model Calculator · ECE 3211 Transportation Modelling · Built with ∑ &amp; ∫</p>
+  <p class="copy">Furness Model Calculator · ECE 3211 Transportation Modelling · Built with 🚗 ∑ ∫ 🚦</p>
 </footer>
 
 <script>
 /* ============================================================
-   FLOATING MATH SYMBOLS
+   FLOATING TRAFFIC/MATH SYMBOLS
    ============================================================ */
 (function spawnSymbols() {
-  const symbols = ['∑', '∫', 'π', 'Δ', '√', '∞', '∂', 'λ', 'θ', 'μ', 'Σ', '∇', '≈', '≠', '±', '×', '÷', 'ƒ'];
+  const symbols = ['∑','∫','π','Δ','√','∞','∂','λ','θ','μ','Σ','∇','≈','≠','±','×','÷','ƒ','🚗','🚕','🚙','🚌','🚎','🏎️','🚓','🚑','🚒','🛵','🏍️','🚲'];
   const container = document.getElementById('floatSymbols');
-  for (let k = 0; k < 22; k++) {
+  for (let k = 0; k < 30; k++) {
     const s = document.createElement('span');
     s.textContent = symbols[Math.floor(Math.random() * symbols.length)];
     s.style.left = Math.random() * 100 + '%';
     s.style.fontSize = (1.5 + Math.random() * 3) + 'rem';
-    s.style.animationDuration = (15 + Math.random() * 25) + 's';
-    s.style.animationDelay = (Math.random() * 20) + 's';
+    s.style.animationDuration = (18 + Math.random() * 30) + 's';
+    s.style.animationDelay = (Math.random() * 25) + 's';
     container.appendChild(s);
+  }
+})();
+
+/* ============================================================
+   FALLING CARS FROM TREE
+   ============================================================ */
+(function spawnFallingCars() {
+  const cars = ['🚗','🚕','🚙','🚌','🚎','🏎️','🚓','🚑','🚒','🛵'];
+  const container = document.getElementById('fallingCars');
+  for (let k = 0; k < 12; k++) {
+    const c = document.createElement('div');
+    c.className = 'falling-car';
+    c.textContent = cars[Math.floor(Math.random() * cars.length)];
+    c.style.left = Math.random() * 100 + '%';
+    c.style.animationDuration = (4 + Math.random() * 6) + 's';
+    c.style.animationDelay = (Math.random() * 8) + 's';
+    container.appendChild(c);
   }
 })();
 
 /* ============================================================
    STATE
    ============================================================ */
-let state = {
-  rows: 3, cols: 3,
-  base: null, production: null, attraction: null,
-  tolerance: 0.1
-};
+let state = { rows: 3, cols: 3, base: null, production: null, attraction: null, tolerance: 0.1 };
 const $ = (id) => document.getElementById(id);
 
 /* ============================================================
@@ -804,16 +979,12 @@ function furness(base, production, attraction, tolerance) {
   const rows = production.length, cols = attraction.length;
   const trace = [];
   let T = cloneMatrix(base);
-
   trace.push(buildTrace('base', null, T, production, attraction, 'Base-year matrix T<sub>ij</sub>'));
-
   let iteration = 0;
   const maxIterations = 200;
   let converged = false;
-
   while (iteration < maxIterations && !converged) {
     iteration++;
-
     const colFactors = [];
     for (let j = 0; j < cols; j++) {
       let cs = 0;
@@ -825,7 +996,6 @@ function furness(base, production, attraction, tolerance) {
         T[i][j] *= colFactors[j];
     trace.push(buildTrace(`iter-${iteration}-col`, colFactors, T, production, attraction,
       `Iteration ${iteration} — Column adjustment · b<sub>j</sub> = A<sub>j</sub> / Σ<sub>i</sub> T<sub>ij</sub>`));
-
     const rowFactors = [];
     for (let i = 0; i < rows; i++) {
       const rs = sum(T[i]);
@@ -837,10 +1007,8 @@ function furness(base, production, attraction, tolerance) {
     const rowTrace = buildTrace(`iter-${iteration}-row`, rowFactors, T, production, attraction,
       `Iteration ${iteration} — Row adjustment · a<sub>i</sub> = P<sub>i</sub> / Σ<sub>j</sub> T<sub>ij</sub>`);
     trace.push(rowTrace);
-
     if (rowTrace.maxDisc < tolerance) converged = true;
   }
-
   return { trace, finalMatrix: T, iterations: iteration, converged };
 }
 
@@ -868,7 +1036,6 @@ function controlledRounding(T, production, attraction) {
   const colNeed = attraction.map((a, j) => a - colHave[j]);
   const frac = T.map(r => r.map(x => x - Math.floor(x)));
   const used = Array.from({ length: rows }, () => Array(cols).fill(false));
-
   let safety = 0;
   while ((rowNeed.some(x => x > 0.5) || colNeed.some(x => x > 0.5)) && safety < 10000) {
     safety++;
@@ -883,7 +1050,6 @@ function controlledRounding(T, production, attraction) {
     if (!best) break;
     R[best.i][best.j] += 1; rowNeed[best.i] -= 1; colNeed[best.j] -= 1; used[best.i][best.j] = true;
   }
-
   let repairIter = 0;
   while ((rowNeed.some(x => Math.abs(x) > 0.5) || colNeed.some(x => Math.abs(x) > 0.5)) && repairIter < 1000) {
     repairIter++;
@@ -912,7 +1078,6 @@ function controlledRounding(T, production, attraction) {
       }
     }
   }
-
   const rowSums = R.map(r => sum(r));
   const colSums = Array(cols).fill(0);
   for (let i = 0; i < rows; i++)
@@ -933,7 +1098,7 @@ function renderMatrix(matrix, rowLabels, colLabels) {
   for (let i = 0; i < rows; i++) {
     html += `<tr><td class="row-label">${rowLabels[i]}</td>`;
     for (let j = 0; j < cols; j++) html += `<td>${fmt(matrix[i][j], 2)}</td>`;
-    html += `<td style="color:var(--sky-light);font-weight:700">${fmt(sum(matrix[i]), 2)}</td></tr>`;
+    html += `<td style="color:var(--sky-dark);font-weight:900">${fmt(sum(matrix[i]), 2)}</td></tr>`;
   }
   html += '<tr class="total-row"><td class="row-label">Σ Col</td>';
   for (let j = 0; j < cols; j++) {
@@ -957,17 +1122,14 @@ function renderTrace(trace, production, attraction) {
   const rowLabels = production.map((_, i) => `Zone ${i + 1}`);
   const colLabels = attraction.map((_, j) => `Zone ${j + 1}`);
   let html = '';
-
   trace.forEach((step) => {
     const isCol = step.type.endsWith('-col');
     const isRow = step.type.endsWith('-row');
     let cls = 'iter-block';
     if (isCol) cls += ' col-step';
     if (isRow) cls += ' row-step';
-
     html += `<div class="${cls}">`;
     html += `<div class="iter-title">${step.label}</div>`;
-
     if (step.factors) {
       html += `<h3>${isCol ? 'Column factors b<sub>j</sub>' : 'Row factors a<sub>i</sub>'}</h3>`;
       html += `<div class="matrix-wrap"><table><thead><tr><th>Zone</th><th>Factor</th></tr></thead><tbody>`;
@@ -976,10 +1138,8 @@ function renderTrace(trace, production, attraction) {
       });
       html += `</tbody></table></div>`;
     }
-
     html += `<h3>Matrix after adjustment</h3>`;
     html += `<div class="matrix-wrap">${renderMatrix(step.matrix, rowLabels, colLabels)}</div>`;
-
     html += `<h3>Discrepancies (calculated − target)</h3>`;
     html += `<div class="matrix-wrap"><table><thead><tr><th>Zone</th><th>Δ Row</th><th>Δ Col</th></tr></thead><tbody>`;
     const n = Math.max(production.length, attraction.length);
@@ -992,7 +1152,6 @@ function renderTrace(trace, production, attraction) {
     html += `<p class="note">Max |Δ|: <b>${fmt(step.maxDisc, 4)}</b> ${step.maxDisc < 0.1 ? '✓ &lt; 0.1 (converged)' : ''}</p>`;
     html += `</div>`;
   });
-
   return html;
 }
 
@@ -1003,21 +1162,17 @@ function calculate() {
   const { base, production, attraction } = readInputs();
   state.base = base; state.production = production; state.attraction = attraction;
   state.tolerance = parseFloat($('tolerance').value) || 0.1;
-
   const errors = validate(base, production, attraction);
   if (errors.length) {
     $('validationMsg').innerHTML = errors.map(e => `<div class="error">⚠ ${e}</div>`).join('');
     return;
   }
   $('validationMsg').innerHTML = '<div class="success">⏳ Computing Furness iterations…</div>';
-
   setTimeout(() => {
     const result = furness(base, production, attraction, state.tolerance);
     const rounded = controlledRounding(result.finalMatrix, production, attraction);
-
     const rowLabels = production.map((_, i) => `Zone ${i + 1}`);
     const colLabels = attraction.map((_, j) => `Zone ${j + 1}`);
-
     let summary = `<div class="grid-2">`;
     summary += `<div><h3>Base Matrix T<sub>ij</sub></h3><div class="matrix-wrap">${renderMatrix(base, rowLabels, colLabels)}</div></div>`;
     summary += `<div><h3>Forecast Trip Ends</h3>`;
@@ -1029,17 +1184,14 @@ function calculate() {
     summary += `</tbody></table></div></div>`;
     summary += `<div class="success">✓ Converged in <b>${result.iterations}</b> iteration(s). Final max |Δ| = <b>${fmt(result.trace[result.trace.length - 1].maxDisc, 4)}</b> (ε = ${state.tolerance}).</div>`;
     $('summaryBox').innerHTML = summary;
-
     $('iterationsBox').innerHTML = `
-      <h3 style="margin-top:24px; color:var(--sky); font-size:1rem">Iteration Trace — Every Factor &amp; Matrix</h3>
+      <h3 style="margin-top:26px; color:var(--sky-dark); font-size:1.05rem">Iteration Trace — Every Factor &amp; Matrix</h3>
       <p class="note">Each full iteration = column adjustment + row adjustment. Stops when max |Δ| &lt; ε = ${state.tolerance}.</p>
       ${renderTrace(result.trace, production, attraction)}
     `;
-
-    let rhtml = `<h3 style="margin-top:24px; color:var(--sky); font-size:1rem">Controlled Rounding &amp; Verification</h3>`;
+    let rhtml = `<h3 style="margin-top:26px; color:var(--sky-dark); font-size:1.05rem">Controlled Rounding &amp; Verification</h3>`;
     rhtml += `<p class="note">Cells floor-rounded, then +1 added to largest-fraction cells still needing +1 in both row and column, until all totals matched exactly.</p>`;
     rhtml += `<div class="matrix-wrap">${renderMatrix(rounded.matrix, rowLabels, colLabels)}</div>`;
-
     rhtml += `<h3>Verification</h3>`;
     rhtml += `<div class="matrix-wrap"><table><thead><tr><th>Zone</th><th>Σ Row</th><th>P<sub>i</sub></th><th>OK?</th><th>Σ Col</th><th>A<sub>j</sub></th><th>OK?</th></tr></thead><tbody>`;
     const n = Math.max(production.length, attraction.length);
@@ -1053,25 +1205,21 @@ function calculate() {
       rhtml += `</tr>`;
     }
     rhtml += `</tbody></table></div>`;
-
-    rhtml += `<div class="${rounded.rowOk && rounded.colOk ? 'success' : 'error'}" style="margin-top:12px">`;
+    rhtml += `<div class="${rounded.rowOk && rounded.colOk ? 'success' : 'error'}" style="margin-top:14px">`;
     rhtml += rounded.rowOk && rounded.colOk
       ? `✓ All row and column totals verified. Grand total = ${sum(rounded.matrix.flat())}.`
       : `⚠ Some totals could not be matched — check input consistency.`;
     rhtml += `</div>`;
-
-    rhtml += `<div class="actions" style="margin-top:16px">`;
+    rhtml += `<div class="actions" style="margin-top:18px">`;
     rhtml += `<button onclick="copyJSON()" class="secondary">📋 Copy JSON</button>`;
     rhtml += `<button onclick="downloadJSON()" class="secondary">⬇ Download JSON</button>`;
     rhtml += `</div>`;
-
     $('roundingBox').innerHTML = rhtml;
     window.__furnessResult = { result, rounded, base, production, attraction };
-
     $('results-section').classList.remove('hidden');
     $('results-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
     $('validationMsg').innerHTML = '';
-  }, 50);
+  }, 60);
 }
 
 /* ============================================================
