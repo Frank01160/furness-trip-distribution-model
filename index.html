@@ -3,205 +3,704 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Furness Model Calculator | by eng FRANCIS. K</title>
+<meta name="google-site-verification" content="google2650d5abb616597e" />
+<title>Furness Model Calculator | Engineer Francis KN</title>
+<meta name="description" content="Free interactive Furness Model calculator for transportation planning by Engineer Francis KN. Input base trip matrix and forecast productions/attractions to generate balanced future trip distribution with full iteration steps, factors, and controlled rounding." />
+<meta name="keywords" content="Furness model, trip distribution, transportation modelling, doubly constrained gravity model, traffic analysis zones, ECE 3211, Engineer Francis KN" />
+<meta name="author" content="Engineer Francis KN" />
 <style>
-  :root {
-    --bg: #0f172a;
-    --panel: #1e293b;
-    --panel-2: #334155;
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-    --accent-2: #818cf8;
-    --good: #22c55e;
-    --warn: #f59e0b;
-    --bad: #ef4444;
-    --border: #334155;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-  }
-  header {
-    background: linear-gradient(135deg, #1e3a8a, #0f172a);
-    padding: 24px 16px;
-    text-align: center;
-    border-bottom: 1px solid var(--border);
-  }
-  header h1 { margin: 0 0 6px; font-size: 1.6rem; }
-  header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
-  main { max-width: 1200px; margin: 0 auto; padding: 20px 16px 60px; }
-  section {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px;
-    margin-bottom: 18px;
-  }
-  h2 { margin-top: 0; font-size: 1.15rem; color: var(--accent); }
-  h3 { margin: 16px 0 8px; font-size: 1rem; color: var(--accent-2); }
-  label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
-  input[type="number"] {
-    width: 100%;
-    padding: 7px 9px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: #0b1220;
-    color: var(--text);
-    font-size: 0.9rem;
-  }
-  input[type="number"]:focus { outline: 2px solid var(--accent); border-color: transparent; }
-  button {
-    background: var(--accent);
-    color: #0b1220;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-weight: 700;
-    cursor: pointer;
-    font-size: 0.95rem;
-    transition: transform 0.1s ease, background 0.2s;
-  }
-  button:hover { background: #7dd3fc; }
-  button:active { transform: scale(0.98); }
-  button.secondary { background: var(--panel-2); color: var(--text); }
-  button.secondary:hover { background: #475569; }
-  button.danger { background: var(--bad); color: white; }
-  .row { display: flex; gap: 12px; flex-wrap: wrap; }
-  .row > div { flex: 1; min-width: 120px; }
-  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-  .matrix-wrap { overflow-x: auto; margin-top: 8px; }
-  table { border-collapse: collapse; margin: 0 auto; font-size: 0.85rem; }
-  th, td {
-    border: 1px solid var(--border);
-    padding: 6px 9px;
-    text-align: right;
-    min-width: 70px;
-  }
-  th { background: var(--panel-2); color: var(--accent); font-weight: 600; }
-  td.row-label, th.row-label { background: var(--panel-2); font-weight: 600; color: var(--accent-2); }
-  tr.total-row td, tr.total-col td { background: #0b1220; font-weight: 700; }
-  .disc { font-size: 0.75rem; color: var(--muted); }
-  .disc.good { color: var(--good); }
-  .disc.warn { color: var(--warn); }
-  .disc.bad { color: var(--bad); }
-  .factor-table td, .factor-table th { min-width: 90px; }
-  .badge {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    margin-left: 6px;
-  }
-  .badge.good { background: rgba(34,197,94,0.15); color: var(--good); }
-  .badge.warn { background: rgba(245,158,11,0.15); color: var(--warn); }
-  .badge.bad { background: rgba(239,68,68,0.15); color: var(--bad); }
-  .iter-block {
-    border-left: 3px solid var(--accent);
-    padding-left: 14px;
-    margin: 18px 0;
-  }
-  .iter-block.column { border-left-color: var(--accent); }
-  .iter-block.row { border-left-color: var(--accent-2); }
-  .iter-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
-  .note { font-size: 0.85rem; color: var(--muted); margin: 6px 0; }
-  .error { color: var(--bad); font-weight: 600; margin-top: 8px; }
-  .success { color: var(--good); font-weight: 600; margin-top: 8px; }
-  .hidden { display: none; }
-  .mono { font-family: 'Consolas', 'Courier New', monospace; }
-  footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 20px; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
+/* ============================================================
+   THEME — Sky Blue / Black / White · Mathematical Physics Aesthetic
+   ============================================================ */
+:root {
+  --sky: #38bdf8;
+  --sky-light: #7dd3fc;
+  --sky-dark: #0ea5e9;
+  --sky-deep: #0284c7;
+  --black: #0a0f1c;
+  --black-2: #101829;
+  --black-3: #1a2540;
+  --white: #ffffff;
+  --white-soft: #f1f5f9;
+  --white-muted: #cbd5e1;
+  --gray: #64748b;
+  --good: #22c55e;
+  --warn: #f59e0b;
+  --bad: #ef4444;
+  --glow: 0 0 20px rgba(56, 189, 248, 0.3);
+  --glow-strong: 0 0 40px rgba(56, 189, 248, 0.5);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--black);
+  color: var(--white);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(56, 189, 248, 0.06) 0%, transparent 40%),
+    linear-gradient(180deg, var(--black) 0%, var(--black-2) 100%);
+}
+
+/* Animated grid background (physics graph paper feel) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+  animation: gridDrift 20s linear infinite;
+}
+
+@keyframes gridDrift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(40px, 40px); }
+}
+
+/* Floating math symbols */
+.floating-symbols {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.floating-symbols span {
+  position: absolute;
+  color: rgba(56, 189, 248, 0.08);
+  font-family: 'Georgia', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* ============================================================
+   HEADER — 3D Cube Branding
+   ============================================================ */
+header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 40px 20px 30px;
+}
+
+.cube-wrapper {
+  display: inline-block;
+  perspective: 800px;
+  margin-bottom: 18px;
+}
+
+.cube {
+  width: 100px;
+  height: 100px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: cubeSpin 12s linear infinite;
+}
+
+@keyframes cubeSpin {
+  0% { transform: rotateX(-20deg) rotateY(0deg); }
+  100% { transform: rotateX(-20deg) rotateY(360deg); }
+}
+
+.face {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border: 2px solid var(--sky);
+  background: rgba(56, 189, 248, 0.08);
+  box-shadow: var(--glow) inset, var(--glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Georgia', serif;
+  font-size: 1.4rem;
+  color: var(--sky-light);
+  font-weight: 700;
+  text-shadow: var(--glow);
+}
+.face.front  { transform: translateZ(50px); }
+.face.back   { transform: rotateY(180deg) translateZ(50px); }
+.face.right  { transform: rotateY(90deg) translateZ(50px); }
+.face.left   { transform: rotateY(-90deg) translateZ(50px); }
+.face.top    { transform: rotateX(90deg) translateZ(50px); }
+.face.bottom { transform: rotateX(-90deg) translateZ(50px); }
+
+header h1 {
+  font-size: clamp(1.5rem, 5vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--white), var(--sky-light), var(--sky));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 6px;
+}
+
+header .subtitle {
+  color: var(--sky-light);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+header .brand {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(56, 189, 248, 0.04));
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--white-soft);
+  box-shadow: var(--glow);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+header .brand strong { color: var(--sky-light); }
+header .brand .phone {
+  color: var(--sky);
+  font-family: 'Consolas', monospace;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+header .brand .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--good);
+  box-shadow: 0 0 10px var(--good);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+
+/* ============================================================
+   MAIN LAYOUT
+   ============================================================ */
+main {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 16px 60px;
+}
+
+/* ============================================================
+   3D CUBE CARDS (box-shadow stacked look)
+   ============================================================ */
+.cube-card {
+  position: relative;
+  background: linear-gradient(145deg, var(--black-3), var(--black-2));
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 26px;
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.1),
+    8px 8px 0 0 rgba(56, 189, 248, 0.15),
+    16px 16px 0 0 rgba(56, 189, 248, 0.08),
+    0 20px 40px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(56, 189, 248, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cube-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.2),
+    10px 10px 0 0 rgba(56, 189, 248, 0.2),
+    20px 20px 0 0 rgba(56, 189, 248, 0.1),
+    0 24px 50px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(56, 189, 248, 0.15);
+}
+
+/* Card header with math label */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed rgba(56, 189, 248, 0.25);
+}
+.card-num {
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(145deg, var(--sky), var(--sky-dark));
+  color: var(--black);
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.4), inset 0 -2px 0 rgba(0,0,0,0.2);
+  flex-shrink: 0;
+}
+.card-header h2 {
+  font-size: 1.1rem;
+  color: var(--white);
+  font-weight: 700;
+}
+.card-header .math {
+  color: var(--sky-light);
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-left: auto;
+  opacity: 0.8;
+}
+
+/* ============================================================
+   INPUTS
+   ============================================================ */
+label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--sky-light);
+  margin-bottom: 6px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+input[type="number"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: var(--black);
+  color: var(--white);
+  font-size: 0.95rem;
+  font-family: 'Consolas', monospace;
+  transition: all 0.2s;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+input[type="number"]:focus {
+  outline: none;
+  border-color: var(--sky);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3), 0 0 0 3px rgba(56, 189, 248, 0.2), var(--glow);
+}
+
+.row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.row > div { flex: 1; min-width: 140px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   BUTTONS — 3D pressable
+   ============================================================ */
+button {
+  position: relative;
+  background: linear-gradient(145deg, var(--sky), var(--sky-dark));
+  color: var(--black);
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 0 var(--sky-deep), 0 8px 16px rgba(56, 189, 248, 0.3);
+  transition: all 0.1s;
+  text-transform: uppercase;
+}
+button:hover {
+  background: linear-gradient(145deg, var(--sky-light), var(--sky));
+  box-shadow: 0 4px 0 var(--sky-deep), 0 8px 24px rgba(56, 189, 248, 0.5), var(--glow);
+}
+button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--sky-deep), 0 4px 8px rgba(56, 189, 248, 0.3);
+}
+button.secondary {
+  background: linear-gradient(145deg, var(--black-3), var(--black-2));
+  color: var(--sky-light);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 4px 0 rgba(0,0,0,0.5), 0 8px 16px rgba(0,0,0,0.3);
+}
+button.secondary:hover {
+  background: linear-gradient(145deg, var(--black-2), var(--black-3));
+  box-shadow: 0 4px 0 rgba(0,0,0,0.5), 0 8px 24px rgba(56, 189, 248, 0.2);
+}
+button.secondary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.5);
+}
+button.danger { background: linear-gradient(145deg, #ef4444, #dc2626); color: white; box-shadow: 0 4px 0 #991b1b; }
+button.danger:hover { box-shadow: 0 4px 0 #991b1b, 0 8px 24px rgba(239, 68, 68, 0.5); }
+
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+
+/* ============================================================
+   TABLES — Matrix display
+   ============================================================ */
+.matrix-wrap { overflow-x: auto; margin-top: 10px; padding-bottom: 6px; }
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0 auto;
+  font-size: 0.85rem;
+  font-family: 'Consolas', monospace;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2), 0 8px 20px rgba(0,0,0,0.4);
+}
+th, td {
+  border-right: 1px solid rgba(56, 189, 248, 0.15);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+  padding: 8px 12px;
+  text-align: right;
+  min-width: 72px;
+  transition: background 0.2s;
+}
+th {
+  background: linear-gradient(145deg, var(--black-3), var(--black-2));
+  color: var(--sky-light);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+th.row-label, td.row-label {
+  background: linear-gradient(145deg, var(--black-2), var(--black-3));
+  color: var(--sky);
+  font-weight: 700;
+  text-align: left;
+}
+td { background: rgba(10, 15, 28, 0.6); color: var(--white-soft); }
+tbody tr:hover td { background: rgba(56, 189, 248, 0.08); }
+tr.total-row td, tr.total-col td {
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.15), rgba(56, 189, 248, 0.05));
+  color: var(--sky-light);
+  font-weight: 800;
+}
+
+/* ============================================================
+   BADGES & STATUS
+   ============================================================ */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-family: 'Consolas', monospace;
+}
+.badge.good { background: rgba(34, 197, 94, 0.15); color: var(--good); box-shadow: 0 0 10px rgba(34, 197, 94, 0.3); }
+.badge.warn { background: rgba(245, 158, 11, 0.15); color: var(--warn); box-shadow: 0 0 10px rgba(245, 158, 11, 0.3); }
+.badge.bad  { background: rgba(239, 68, 68, 0.15);  color: var(--bad);  box-shadow: 0 0 10px rgba(239, 68, 68, 0.3); }
+
+/* ============================================================
+   ITERATION BLOCKS
+   ============================================================ */
+.iter-block {
+  position: relative;
+  border-left: 3px solid var(--sky);
+  padding: 16px 0 16px 18px;
+  margin: 20px 0;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.05), transparent);
+  border-radius: 0 10px 10px 0;
+}
+.iter-block.row-step { border-left-color: var(--sky-light); }
+.iter-block.col-step { border-left-color: var(--sky-dark); }
+
+.iter-title {
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  color: var(--sky-light);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.iter-title .iter-badge {
+  background: var(--sky);
+  color: var(--black);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+h3 {
+  margin: 16px 0 8px;
+  font-size: 0.9rem;
+  color: var(--sky-light);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+h3 .formula {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  color: var(--sky);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.note { font-size: 0.82rem; color: var(--white-muted); margin: 8px 0; }
+.note b { color: var(--sky-light); }
+.error   { color: var(--bad);  font-weight: 700; margin-top: 10px; padding: 10px; background: rgba(239,68,68,0.1); border-radius: 8px; border-left: 3px solid var(--bad); }
+.success { color: var(--good); font-weight: 700; margin-top: 10px; padding: 10px; background: rgba(34,197,94,0.1); border-radius: 8px; border-left: 3px solid var(--good); }
+
+.hidden { display: none; }
+.mono { font-family: 'Consolas', monospace; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 1px solid rgba(56, 189, 248, 0.15);
+  margin-top: 20px;
+}
+footer .brand-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(56, 189, 248, 0.05);
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+footer .brand-line strong { color: var(--sky); }
+footer .brand-line .phone { color: var(--sky-light); font-family: 'Consolas', monospace; font-weight: 700; letter-spacing: 1px; }
+footer .copy { color: var(--gray); font-size: 0.78rem; margin-top: 8px; }
+
+/* ============================================================
+   LOADING / SPINNER
+   ============================================================ */
+.spinner {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 2px solid rgba(56, 189, 248, 0.3);
+  border-top-color: var(--sky);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 600px) {
+  .cube-card { padding: 18px; box-shadow: 0 0 0 1px rgba(56,189,248,0.1), 5px 5px 0 rgba(56,189,248,0.15), 10px 10px 0 rgba(56,189,248,0.08), 0 15px 30px rgba(0,0,0,0.5); }
+  .card-header .math { display: none; }
+  th, td { padding: 6px 8px; min-width: 56px; font-size: 0.78rem; }
+  header { padding: 28px 14px 20px; }
+  .cube { width: 70px; height: 70px; }
+  .face { width: 70px; height: 70px; font-size: 1rem; }
+  .face.front { transform: translateZ(35px); }
+  .face.back { transform: rotateY(180deg) translateZ(35px); }
+  .face.right { transform: rotateY(90deg) translateZ(35px); }
+  .face.left { transform: rotateY(-90deg) translateZ(35px); }
+  .face.top { transform: rotateX(90deg) translateZ(35px); }
+  .face.bottom { transform: rotateX(-90deg) translateZ(35px); }
+}
 </style>
 </head>
 <body>
 
+<!-- Floating math symbols background -->
+<div class="floating-symbols" id="floatSymbols"></div>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
 <header>
+  <div class="cube-wrapper">
+    <div class="cube">
+      <div class="face front">∑</div>
+      <div class="face back">∫</div>
+      <div class="face right">π</div>
+      <div class="face left">Δ</div>
+      <div class="face top">√</div>
+      <div class="face bottom">∞</div>
+    </div>
+  </div>
   <h1>Furness Model Calculator</h1>
-  <p>Doubly-Constrained Trip Distribution · ECE 3211 Transportation Modelling</p>
+  <p class="subtitle">Doubly-Constrained Trip Distribution · Transportation Modelling</p>
+  <div class="brand">
+    <span class="dot"></span>
+    <span>Built by <strong>Engineer Francis KN</strong></span>
+    <span class="phone">📞 0705455312</span>
+  </div>
 </header>
 
 <main>
 
-  <!-- INPUT SECTION -->
-  <section id="input-section">
-    <h2>1. Matrix Setup</h2>
+  <!-- ============================================================
+       SECTION 1 — MATRIX SETUP
+       ============================================================ -->
+  <section class="cube-card" id="input-section">
+    <div class="card-header">
+      <div class="card-num">1</div>
+      <h2>Matrix Setup</h2>
+      <span class="math">T<sub>ij</sub> → T'<sub>ij</sub></span>
+    </div>
     <div class="row">
       <div>
-        <label for="numRows">Number of Zones (Rows = Origins)</label>
+        <label for="numRows">Zones (Rows = Origins)</label>
         <input type="number" id="numRows" value="3" min="2" max="10" />
       </div>
       <div>
-        <label for="numCols">Number of Destinations (Columns)</label>
+        <label for="numCols">Destinations (Columns)</label>
         <input type="number" id="numCols" value="3" min="2" max="10" />
       </div>
       <div>
-        <label for="tolerance">Convergence Tolerance (max discrepancy)</label>
+        <label for="tolerance">Convergence Tolerance ε</label>
         <input type="number" id="tolerance" value="0.1" min="0.0001" step="0.01" />
       </div>
     </div>
     <div class="actions">
-      <button id="buildBtn">Build Input Tables</button>
+      <button id="buildBtn">⟐ Build Input Tables</button>
     </div>
-    <p class="note">Tip: Rows = production zones, Columns = attraction zones. Enter the <b>base-year</b> trip matrix and the <b>forecast</b> productions/attractions.</p>
+    <p class="note">Rows = production zones · Columns = attraction zones. Enter the <b>base-year</b> trip matrix and the <b>forecast</b> trip ends.</p>
   </section>
 
-  <section id="data-section" class="hidden">
-    <h2>2. Enter Base Matrix (trips)</h2>
+  <!-- ============================================================
+       SECTION 2 & 3 — DATA ENTRY
+       ============================================================ -->
+  <section class="cube-card hidden" id="data-section">
+    <div class="card-header">
+      <div class="card-num">2</div>
+      <h2>Base Matrix &amp; Forecast Trip Ends</h2>
+      <span class="math">T<sub>ij</sub>, P<sub>i</sub>, A<sub>j</sub></span>
+    </div>
+
+    <h3>Base Trip Matrix <span class="formula">T<sub>ij</sub></span></h3>
     <div class="matrix-wrap" id="baseMatrixWrap"></div>
 
-    <h2 style="margin-top:20px">3. Enter Forecast Trip Ends</h2>
-    <div class="grid-2">
+    <div class="grid-2" style="margin-top:24px">
       <div>
-        <h3>Forecast Productions (row totals)</h3>
+        <h3>Forecast Productions <span class="formula">P<sub>i</sub></span></h3>
         <div id="prodWrap"></div>
       </div>
       <div>
-        <h3>Forecast Attractions (column totals)</h3>
+        <h3>Forecast Attractions <span class="formula">A<sub>j</sub></span></h3>
         <div id="attrWrap"></div>
       </div>
     </div>
 
     <div class="actions">
-      <button id="calcBtn">Calculate Furness Distribution</button>
-      <button id="resetBtn" class="secondary">Reset</button>
-      <button id="demoBtn" class="secondary">Load Assignment Demo</button>
+      <button id="calcBtn">⚡ Calculate Distribution</button>
+      <button id="demoBtn" class="secondary">◇ Load Demo</button>
+      <button id="resetBtn" class="secondary">↺ Reset</button>
     </div>
     <div id="validationMsg"></div>
   </section>
 
-  <!-- RESULTS SECTION -->
-  <section id="results-section" class="hidden">
-    <h2>4. Results</h2>
+  <!-- ============================================================
+       SECTION 4 — RESULTS
+       ============================================================ -->
+  <section class="cube-card hidden" id="results-section">
+    <div class="card-header">
+      <div class="card-num">3</div>
+      <h2>Results</h2>
+      <span class="math">T'<sub>ij</sub> balanced</span>
+    </div>
     <div id="summaryBox"></div>
     <div id="iterationsBox"></div>
     <div id="roundingBox"></div>
   </section>
 
+  <!-- ============================================================
+       SECTION 5 — ADVANTAGES / LIMITATIONS
+       ============================================================ -->
+  <section class="cube-card">
+    <div class="card-header">
+      <div class="card-num">4</div>
+      <h2>Furness Model — Theory</h2>
+      <span class="math">a<sub>i</sub> · b<sub>j</sub></span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <h3 style="color:var(--good)">✓ Advantages</h3>
+        <ul style="padding-left:20px; color:var(--white-soft); font-size:0.9rem;">
+          <li style="margin-bottom:10px"><b>Simple &amp; efficient</b> — needs only the base matrix and target totals; no deterrence-function calibration; converges in a few iterations.</li>
+          <li><b>Exact constraint satisfaction</b> — final matrix matches both forecast productions and attractions exactly, consistent with land-use forecasts.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="color:var(--warn)">⚠ Limitations</h3>
+        <ul style="padding-left:20px; color:var(--white-soft); font-size:0.9rem;">
+          <li style="margin-bottom:10px"><b>Constant trip pattern assumed</b> — cannot reflect behaviour change, congestion, new roads, or policy; only rescales the existing pattern.</li>
+          <li><b>Needs reliable base matrix &amp; consistent totals</b> — structural zeros stay zero; errors in base data propagate; total P must equal total A.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note" style="margin-top:18px; padding-top:14px; border-top:1px dashed rgba(56,189,248,0.25)">
+      <b>Core formula:</b> <span class="mono" style="color:var(--sky)">T'<sub>ij</sub> = T<sub>ij</sub> · a<sub>i</sub> · b<sub>j</sub></span> &nbsp;where&nbsp;
+      <span class="mono" style="color:var(--sky)">a<sub>i</sub> = P<sub>i</sub> / Σ<sub>j</sub> T<sub>ij</sub></span> &nbsp;and&nbsp;
+      <span class="mono" style="color:var(--sky)">b<sub>j</sub> = A<sub>j</sub> / Σ<sub>i</sub> T<sub>ij</sub></span>
+    </div>
+  </section>
+
 </main>
 
 <footer>
-  Furness Model Calculator · Built for ECE 3211 · Deploy to GitHub Pages / Vercel / Firebase
+  <div class="brand-line">
+    <span>Engineered by <strong>Engineer Francis KN</strong></span>
+    <span>·</span>
+    <span class="phone">📞 0705455312</span>
+  </div>
+  <p class="copy">Furness Model Calculator · ECE 3211 Transportation Modelling · Built with ∑ &amp; ∫</p>
 </footer>
 
 <script>
 /* ============================================================
+   FLOATING MATH SYMBOLS
+   ============================================================ */
+(function spawnSymbols() {
+  const symbols = ['∑', '∫', 'π', 'Δ', '√', '∞', '∂', 'λ', 'θ', 'μ', 'Σ', '∇', '≈', '≠', '±', '×', '÷', 'ƒ'];
+  const container = document.getElementById('floatSymbols');
+  for (let k = 0; k < 22; k++) {
+    const s = document.createElement('span');
+    s.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    s.style.left = Math.random() * 100 + '%';
+    s.style.fontSize = (1.5 + Math.random() * 3) + 'rem';
+    s.style.animationDuration = (15 + Math.random() * 25) + 's';
+    s.style.animationDelay = (Math.random() * 20) + 's';
+    container.appendChild(s);
+  }
+})();
+
+/* ============================================================
    STATE
    ============================================================ */
 let state = {
-  rows: 3,
-  cols: 3,
-  base: null,       // 2D array
-  production: null, // 1D array (targets)
-  attraction: null, // 1D array (targets)
+  rows: 3, cols: 3,
+  base: null, production: null, attraction: null,
   tolerance: 0.1
 };
-
 const $ = (id) => document.getElementById(id);
 
 /* ============================================================
@@ -209,11 +708,7 @@ const $ = (id) => document.getElementById(id);
    ============================================================ */
 function sum(arr) { return arr.reduce((a, b) => a + b, 0); }
 function cloneMatrix(m) { return m.map(r => r.slice()); }
-function round(x, d = 3) { return Math.round(x * 10 ** d) / 10 ** d; }
-function fmt(x, d = 2) {
-  if (!isFinite(x)) return '—';
-  return x.toFixed(d);
-}
+function fmt(x, d = 2) { return isFinite(x) ? x.toFixed(d) : '—'; }
 
 /* ============================================================
    UI BUILD
@@ -225,11 +720,9 @@ function buildInputTables() {
     alert('Rows and columns must be between 2 and 10.');
     return;
   }
-  state.rows = rows;
-  state.cols = cols;
+  state.rows = rows; state.cols = cols;
   state.tolerance = parseFloat($('tolerance').value) || 0.1;
 
-  // Base matrix table
   let html = '<table><thead><tr><th>From \\ To</th>';
   for (let j = 0; j < cols; j++) html += `<th>Zone ${j + 1}</th>`;
   html += '</tr></thead><tbody>';
@@ -243,16 +736,14 @@ function buildInputTables() {
   html += '</tbody></table>';
   $('baseMatrixWrap').innerHTML = html;
 
-  // Production inputs
-  let ph = '<table class="factor-table"><thead><tr><th>Zone</th><th>Forecast Production</th></tr></thead><tbody>';
+  let ph = '<table><thead><tr><th>Zone</th><th>P<sub>i</sub></th></tr></thead><tbody>';
   for (let i = 0; i < rows; i++) {
     ph += `<tr><td class="row-label">Zone ${i + 1}</td><td><input type="number" min="0" step="1" class="prod-cell" data-i="${i}" value="0" /></td></tr>`;
   }
   ph += '</tbody></table>';
   $('prodWrap').innerHTML = ph;
 
-  // Attraction inputs
-  let ah = '<table class="factor-table"><thead><tr><th>Zone</th><th>Forecast Attraction</th></tr></thead><tbody>';
+  let ah = '<table><thead><tr><th>Zone</th><th>A<sub>j</sub></th></tr></thead><tbody>';
   for (let j = 0; j < cols; j++) {
     ah += `<tr><td class="row-label">Zone ${j + 1}</td><td><input type="number" min="0" step="1" class="attr-cell" data-j="${j}" value="0" /></td></tr>`;
   }
@@ -271,8 +762,7 @@ function readInputs() {
   const rows = state.rows, cols = state.cols;
   const base = Array.from({ length: rows }, () => Array(cols).fill(0));
   document.querySelectorAll('.base-cell').forEach(el => {
-    const i = +el.dataset.i, j = +el.dataset.j;
-    base[i][j] = parseFloat(el.value) || 0;
+    base[+el.dataset.i][+el.dataset.j] = parseFloat(el.value) || 0;
   });
   const production = Array(rows).fill(0);
   document.querySelectorAll('.prod-cell').forEach(el => {
@@ -290,37 +780,32 @@ function readInputs() {
    ============================================================ */
 function validate(base, production, attraction) {
   const errors = [];
-  const totalP = sum(production);
-  const totalA = sum(attraction);
+  const totalP = sum(production), totalA = sum(attraction);
   if (totalP <= 0) errors.push('Total forecast production must be > 0.');
   if (totalA <= 0) errors.push('Total forecast attraction must be > 0.');
   if (Math.abs(totalP - totalA) > 0.001) {
-    errors.push(`Total production (${fmt(totalP)}) ≠ total attraction (${fmt(totalA)}). They must be equal for Furness.`);
+    errors.push(`Total production (${fmt(totalP)}) ≠ total attraction (${fmt(totalA)}). They must be equal.`);
   }
-  // check base row/col sums nonzero where targets > 0
   for (let i = 0; i < state.rows; i++) {
-    const rs = sum(base[i]);
-    if (rs <= 0 && production[i] > 0) errors.push(`Base row ${i + 1} sums to 0 but forecast production > 0 — cannot scale.`);
+    if (sum(base[i]) <= 0 && production[i] > 0) errors.push(`Base row ${i + 1} sums to 0 but forecast P > 0.`);
   }
   for (let j = 0; j < state.cols; j++) {
     let cs = 0;
     for (let i = 0; i < state.rows; i++) cs += base[i][j];
-    if (cs <= 0 && attraction[j] > 0) errors.push(`Base column ${j + 1} sums to 0 but forecast attraction > 0 — cannot scale.`);
+    if (cs <= 0 && attraction[j] > 0) errors.push(`Base column ${j + 1} sums to 0 but forecast A > 0.`);
   }
   return errors;
 }
 
 /* ============================================================
-   FURNESS ALGORITHM — with full trace
+   FURNESS ALGORITHM
    ============================================================ */
 function furness(base, production, attraction, tolerance) {
-  const rows = production.length;
-  const cols = attraction.length;
-  const trace = []; // each entry: {type, factors, matrix, rowSums, colSums, rowDisc, colDisc, maxDisc}
+  const rows = production.length, cols = attraction.length;
+  const trace = [];
   let T = cloneMatrix(base);
 
-  // initial matrix trace (base)
-  trace.push(buildTrace('base', null, T, production, attraction, 'Base-year matrix'));
+  trace.push(buildTrace('base', null, T, production, attraction, 'Base-year matrix T<sub>ij</sub>'));
 
   let iteration = 0;
   const maxIterations = 200;
@@ -329,7 +814,6 @@ function furness(base, production, attraction, tolerance) {
   while (iteration < maxIterations && !converged) {
     iteration++;
 
-    // --- COLUMN STEP ---
     const colFactors = [];
     for (let j = 0; j < cols; j++) {
       let cs = 0;
@@ -339,11 +823,9 @@ function furness(base, production, attraction, tolerance) {
     for (let i = 0; i < rows; i++)
       for (let j = 0; j < cols; j++)
         T[i][j] *= colFactors[j];
-    const colTrace = buildTrace(`iter-${iteration}-col`, colFactors, T, production, attraction,
-      `Iteration ${iteration} — Column adjustment (factors b_j = A_j / column sum)`);
-    trace.push(colTrace);
+    trace.push(buildTrace(`iter-${iteration}-col`, colFactors, T, production, attraction,
+      `Iteration ${iteration} — Column adjustment · b<sub>j</sub> = A<sub>j</sub> / Σ<sub>i</sub> T<sub>ij</sub>`));
 
-    // --- ROW STEP ---
     const rowFactors = [];
     for (let i = 0; i < rows; i++) {
       const rs = sum(T[i]);
@@ -353,7 +835,7 @@ function furness(base, production, attraction, tolerance) {
       for (let j = 0; j < cols; j++)
         T[i][j] *= rowFactors[i];
     const rowTrace = buildTrace(`iter-${iteration}-row`, rowFactors, T, production, attraction,
-      `Iteration ${iteration} — Row adjustment (factors a_i = P_i / row sum)`);
+      `Iteration ${iteration} — Row adjustment · a<sub>i</sub> = P<sub>i</sub> / Σ<sub>j</sub> T<sub>ij</sub>`);
     trace.push(rowTrace);
 
     if (rowTrace.maxDisc < tolerance) converged = true;
@@ -364,25 +846,13 @@ function furness(base, production, attraction, tolerance) {
 
 function buildTrace(type, factors, T, production, attraction, label) {
   const rows = production.length, cols = attraction.length;
-  const rowSums = Array(rows).fill(0);
-  const colSums = Array(cols).fill(0);
-  for (let i = 0; i < rows; i++) {
-    for (let j = 0; j < cols; j++) {
-      rowSums[i] += T[i][j];
-      colSums[j] += T[i][j];
-    }
-  }
+  const rowSums = Array(rows).fill(0), colSums = Array(cols).fill(0);
+  for (let i = 0; i < rows; i++)
+    for (let j = 0; j < cols; j++) { rowSums[i] += T[i][j]; colSums[j] += T[i][j]; }
   const rowDisc = rowSums.map((s, i) => s - production[i]);
   const colDisc = colSums.map((s, j) => s - attraction[j]);
-  const maxDisc = Math.max(
-    ...rowDisc.map(Math.abs),
-    ...colDisc.map(Math.abs)
-  );
-  return {
-    type, factors, label,
-    matrix: cloneMatrix(T),
-    rowSums, colSums, rowDisc, colDisc, maxDisc
-  };
+  const maxDisc = Math.max(...rowDisc.map(Math.abs), ...colDisc.map(Math.abs));
+  return { type, factors, label, matrix: cloneMatrix(T), rowSums, colSums, rowDisc, colDisc, maxDisc };
 }
 
 /* ============================================================
@@ -390,17 +860,12 @@ function buildTrace(type, factors, T, production, attraction, label) {
    ============================================================ */
 function controlledRounding(T, production, attraction) {
   const rows = production.length, cols = attraction.length;
-  // Step 1: floor
   const R = T.map(r => r.map(x => Math.floor(x)));
   const rowNeed = production.map((p, i) => p - sum(R[i]));
   const colHave = Array(cols).fill(0);
   for (let i = 0; i < rows; i++)
-    for (let j = 0; j < cols; j++)
-      colHave[j] += R[i][j];
+    for (let j = 0; j < cols; j++) colHave[j] += R[i][j];
   const colNeed = attraction.map((a, j) => a - colHave[j]);
-
-  // Step 2: repeatedly add 1 to cell with largest fractional part
-  // that still needs +1 in both its row and column
   const frac = T.map(r => r.map(x => x - Math.floor(x)));
   const used = Array.from({ length: rows }, () => Array(cols).fill(false));
 
@@ -411,26 +876,17 @@ function controlledRounding(T, production, attraction) {
     for (let i = 0; i < rows; i++) {
       if (rowNeed[i] < 0.5) continue;
       for (let j = 0; j < cols; j++) {
-        if (colNeed[j] < 0.5) continue;
-        if (used[i][j]) continue;
-        if (frac[i][j] > bestFrac) {
-          bestFrac = frac[i][j];
-          best = { i, j };
-        }
+        if (colNeed[j] < 0.5 || used[i][j]) continue;
+        if (frac[i][j] > bestFrac) { bestFrac = frac[i][j]; best = { i, j }; }
       }
     }
     if (!best) break;
-    R[best.i][best.j] += 1;
-    rowNeed[best.i] -= 1;
-    colNeed[best.j] -= 1;
-    used[best.i][best.j] = true;
+    R[best.i][best.j] += 1; rowNeed[best.i] -= 1; colNeed[best.j] -= 1; used[best.i][best.j] = true;
   }
 
-  // Fallback: if still not balanced, do simple repair
   let repairIter = 0;
   while ((rowNeed.some(x => Math.abs(x) > 0.5) || colNeed.some(x => Math.abs(x) > 0.5)) && repairIter < 1000) {
     repairIter++;
-    // fix rows first
     for (let i = 0; i < rows; i++) {
       while (rowNeed[i] > 0.5) {
         let j = 0;
@@ -443,7 +899,6 @@ function controlledRounding(T, production, attraction) {
         R[i][j] -= 1; rowNeed[i] += 1; colNeed[j] += 1;
       }
     }
-    // fix columns
     for (let j = 0; j < cols; j++) {
       while (colNeed[j] > 0.5) {
         let i = 0;
@@ -458,51 +913,35 @@ function controlledRounding(T, production, attraction) {
     }
   }
 
-  // verify
   const rowSums = R.map(r => sum(r));
   const colSums = Array(cols).fill(0);
   for (let i = 0; i < rows; i++)
-    for (let j = 0; j < cols; j++)
-      colSums[j] += R[i][j];
-
+    for (let j = 0; j < cols; j++) colSums[j] += R[i][j];
   const rowOk = rowSums.every((s, i) => Math.abs(s - production[i]) < 0.5);
   const colOk = colSums.every((s, j) => Math.abs(s - attraction[j]) < 0.5);
-
   return { matrix: R, rowSums, colSums, rowOk, colOk };
 }
 
 /* ============================================================
    RENDERING
    ============================================================ */
-function renderMatrix(matrix, rowLabels, colLabels, opts = {}) {
-  const rows = matrix.length;
-  const cols = matrix[0].length;
+function renderMatrix(matrix, rowLabels, colLabels) {
+  const rows = matrix.length, cols = matrix[0].length;
   let html = '<table><thead><tr><th>From \\ To</th>';
   for (let j = 0; j < cols; j++) html += `<th>${colLabels[j]}</th>`;
-  html += '<th>Row Sum</th></tr></thead><tbody>';
+  html += '<th>Σ Row</th></tr></thead><tbody>';
   for (let i = 0; i < rows; i++) {
     html += `<tr><td class="row-label">${rowLabels[i]}</td>`;
-    for (let j = 0; j < cols; j++) {
-      html += `<td>${fmt(matrix[i][j], 2)}</td>`;
-    }
-    html += `<td><b>${fmt(sum(matrix[i]), 2)}</b></td></tr>`;
+    for (let j = 0; j < cols; j++) html += `<td>${fmt(matrix[i][j], 2)}</td>`;
+    html += `<td style="color:var(--sky-light);font-weight:700">${fmt(sum(matrix[i]), 2)}</td></tr>`;
   }
-  html += '<tr class="total-row"><td class="row-label">Col Sum</td>';
+  html += '<tr class="total-row"><td class="row-label">Σ Col</td>';
   for (let j = 0; j < cols; j++) {
     let cs = 0;
     for (let i = 0; i < rows; i++) cs += matrix[i][j];
-    html += `<td><b>${fmt(cs, 2)}</b></td>`;
+    html += `<td>${fmt(cs, 2)}</td>`;
   }
-  html += `<td><b>${fmt(sum(matrix.flat()), 2)}</b></td></tr>`;
-  html += '</tbody></table>';
-  return html;
-}
-
-function renderFactors(factors, label, target, isCol) {
-  let html = `<table class="factor-table"><thead><tr><th>${isCol ? 'Column' : 'Row'}</th><th>Factor</th></tr></thead><tbody>`;
-  factors.forEach((f, idx) => {
-    html += `<tr><td class="row-label">Zone ${idx + 1}</td><td class="mono">${fmt(f, 5)}</td></tr>`;
-  });
+  html += `<td>${fmt(sum(matrix.flat()), 2)}</td></tr>`;
   html += '</tbody></table>';
   return html;
 }
@@ -519,28 +958,30 @@ function renderTrace(trace, production, attraction) {
   const colLabels = attraction.map((_, j) => `Zone ${j + 1}`);
   let html = '';
 
-  trace.forEach((step, idx) => {
+  trace.forEach((step) => {
     const isCol = step.type.endsWith('-col');
     const isRow = step.type.endsWith('-row');
-    const isBase = step.type === 'base';
     let cls = 'iter-block';
-    if (isCol) cls += ' column';
-    if (isRow) cls += ' row';
+    if (isCol) cls += ' col-step';
+    if (isRow) cls += ' row-step';
 
     html += `<div class="${cls}">`;
     html += `<div class="iter-title">${step.label}</div>`;
 
     if (step.factors) {
-      html += `<h3>${isCol ? 'Column adjustment factors bⱼ = Aⱼ / Σᵢ Tᵢⱼ' : 'Row adjustment factors aᵢ = Pᵢ / Σⱼ Tᵢⱼ'}</h3>`;
-      html += `<div class="matrix-wrap">${renderFactors(step.factors, 'Factor', isCol)}</div>`;
+      html += `<h3>${isCol ? 'Column factors b<sub>j</sub>' : 'Row factors a<sub>i</sub>'}</h3>`;
+      html += `<div class="matrix-wrap"><table><thead><tr><th>Zone</th><th>Factor</th></tr></thead><tbody>`;
+      step.factors.forEach((f, idx) => {
+        html += `<tr><td class="row-label">Zone ${idx + 1}</td><td class="mono" style="color:var(--sky)">${fmt(f, 5)}</td></tr>`;
+      });
+      html += `</tbody></table></div>`;
     }
 
     html += `<h3>Matrix after adjustment</h3>`;
     html += `<div class="matrix-wrap">${renderMatrix(step.matrix, rowLabels, colLabels)}</div>`;
 
-    // Discrepancies
     html += `<h3>Discrepancies (calculated − target)</h3>`;
-    html += `<div class="matrix-wrap"><table class="factor-table"><thead><tr><th>Zone</th><th>Row Disc.</th><th>Col Disc.</th></tr></thead><tbody>`;
+    html += `<div class="matrix-wrap"><table><thead><tr><th>Zone</th><th>Δ Row</th><th>Δ Col</th></tr></thead><tbody>`;
     const n = Math.max(production.length, attraction.length);
     for (let k = 0; k < n; k++) {
       const rd = step.rowDisc[k] !== undefined ? discBadge(step.rowDisc[k]) : '—';
@@ -548,7 +989,7 @@ function renderTrace(trace, production, attraction) {
       html += `<tr><td class="row-label">Zone ${k + 1}</td><td>${rd}</td><td>${cd}</td></tr>`;
     }
     html += `</tbody></table></div>`;
-    html += `<p class="note">Max absolute discrepancy: <b>${fmt(step.maxDisc, 4)}</b> ${step.maxDisc < 0.1 ? '✓ < 0.1 (converged)' : ''}</p>`;
+    html += `<p class="note">Max |Δ|: <b>${fmt(step.maxDisc, 4)}</b> ${step.maxDisc < 0.1 ? '✓ &lt; 0.1 (converged)' : ''}</p>`;
     html += `</div>`;
   });
 
@@ -560,9 +1001,7 @@ function renderTrace(trace, production, attraction) {
    ============================================================ */
 function calculate() {
   const { base, production, attraction } = readInputs();
-  state.base = base;
-  state.production = production;
-  state.attraction = attraction;
+  state.base = base; state.production = production; state.attraction = attraction;
   state.tolerance = parseFloat($('tolerance').value) || 0.1;
 
   const errors = validate(base, production, attraction);
@@ -570,73 +1009,69 @@ function calculate() {
     $('validationMsg').innerHTML = errors.map(e => `<div class="error">⚠ ${e}</div>`).join('');
     return;
   }
-  $('validationMsg').innerHTML = '';
+  $('validationMsg').innerHTML = '<div class="success">⏳ Computing Furness iterations…</div>';
 
-  const result = furness(base, production, attraction, state.tolerance);
-  const rounded = controlledRounding(result.finalMatrix, production, attraction);
+  setTimeout(() => {
+    const result = furness(base, production, attraction, state.tolerance);
+    const rounded = controlledRounding(result.finalMatrix, production, attraction);
 
-  // Summary
-  const rowLabels = production.map((_, i) => `Zone ${i + 1}`);
-  const colLabels = attraction.map((_, j) => `Zone ${j + 1}`);
+    const rowLabels = production.map((_, i) => `Zone ${i + 1}`);
+    const colLabels = attraction.map((_, j) => `Zone ${j + 1}`);
 
-  let summary = `<div class="grid-2">`;
-  summary += `<div><h3>Base Matrix (input)</h3><div class="matrix-wrap">${renderMatrix(base, rowLabels, colLabels)}</div></div>`;
-  summary += `<div><h3>Forecast Trip Ends</h3>`;
-  summary += `<table class="factor-table"><thead><tr><th>Zone</th><th>Production</th><th>Attraction</th></tr></thead><tbody>`;
-  for (let k = 0; k < Math.max(production.length, attraction.length); k++) {
-    summary += `<tr><td class="row-label">Zone ${k + 1}</td><td>${production[k] ?? '—'}</td><td>${attraction[k] ?? '—'}</td></tr>`;
-  }
-  summary += `<tr class="total-row"><td class="row-label">Total</td><td>${sum(production)}</td><td>${sum(attraction)}</td></tr>`;
-  summary += `</tbody></table></div></div>`;
-  summary += `<div class="success">✓ Furness converged in <b>${result.iterations}</b> iteration(s). Final max discrepancy: <b>${fmt(result.trace[result.trace.length - 1].maxDisc, 4)}</b> (tolerance ${state.tolerance}).</div>`;
-  $('summaryBox').innerHTML = summary;
+    let summary = `<div class="grid-2">`;
+    summary += `<div><h3>Base Matrix T<sub>ij</sub></h3><div class="matrix-wrap">${renderMatrix(base, rowLabels, colLabels)}</div></div>`;
+    summary += `<div><h3>Forecast Trip Ends</h3>`;
+    summary += `<table><thead><tr><th>Zone</th><th>P<sub>i</sub></th><th>A<sub>j</sub></th></tr></thead><tbody>`;
+    for (let k = 0; k < Math.max(production.length, attraction.length); k++) {
+      summary += `<tr><td class="row-label">Zone ${k + 1}</td><td>${production[k] ?? '—'}</td><td>${attraction[k] ?? '—'}</td></tr>`;
+    }
+    summary += `<tr class="total-row"><td class="row-label">Σ</td><td>${sum(production)}</td><td>${sum(attraction)}</td></tr>`;
+    summary += `</tbody></table></div></div>`;
+    summary += `<div class="success">✓ Converged in <b>${result.iterations}</b> iteration(s). Final max |Δ| = <b>${fmt(result.trace[result.trace.length - 1].maxDisc, 4)}</b> (ε = ${state.tolerance}).</div>`;
+    $('summaryBox').innerHTML = summary;
 
-  // Iterations
-  $('iterationsBox').innerHTML = `
-    <h2 style="margin-top:20px">5. Iteration Trace — Every Factor & Matrix</h2>
-    <p class="note">Each full iteration = one column adjustment + one row adjustment. The algorithm stops when max absolute discrepancy &lt; ${state.tolerance}.</p>
-    ${renderTrace(result.trace, production, attraction)}
-  `;
+    $('iterationsBox').innerHTML = `
+      <h3 style="margin-top:24px; color:var(--sky); font-size:1rem">Iteration Trace — Every Factor &amp; Matrix</h3>
+      <p class="note">Each full iteration = column adjustment + row adjustment. Stops when max |Δ| &lt; ε = ${state.tolerance}.</p>
+      ${renderTrace(result.trace, production, attraction)}
+    `;
 
-  // Rounding
-  let rhtml = `<h2 style="margin-top:20px">6. Controlled Rounding & Verification</h2>`;
-  rhtml += `<p class="note">Each cell was floor-rounded, then +1 added to cells with the largest fractional part that still needed a +1 in both row and column, until all totals matched.</p>`;
-  rhtml += `<div class="matrix-wrap">${renderMatrix(rounded.matrix, rowLabels, colLabels)}</div>`;
+    let rhtml = `<h3 style="margin-top:24px; color:var(--sky); font-size:1rem">Controlled Rounding &amp; Verification</h3>`;
+    rhtml += `<p class="note">Cells floor-rounded, then +1 added to largest-fraction cells still needing +1 in both row and column, until all totals matched exactly.</p>`;
+    rhtml += `<div class="matrix-wrap">${renderMatrix(rounded.matrix, rowLabels, colLabels)}</div>`;
 
-  rhtml += `<h3>Verification</h3>`;
-  rhtml += `<table class="factor-table"><thead><tr><th>Zone</th><th>Row Sum</th><th>Target P</th><th>OK?</th><th>Col Sum</th><th>Target A</th><th>OK?</th></tr></thead><tbody>`;
-  const n = Math.max(production.length, attraction.length);
-  for (let k = 0; k < n; k++) {
-    const rs = rounded.rowSums[k];
-    const cs = rounded.colSums[k];
-    const rOk = rs !== undefined ? Math.abs(rs - production[k]) < 0.5 : null;
-    const cOk = cs !== undefined ? Math.abs(cs - attraction[k]) < 0.5 : null;
-    rhtml += `<tr><td class="row-label">Zone ${k + 1}</td>`;
-    rhtml += `<td>${rs ?? '—'}</td><td>${production[k] ?? '—'}</td><td>${rOk === null ? '—' : (rOk ? '✓' : '✗')}</td>`;
-    rhtml += `<td>${cs ?? '—'}</td><td>${attraction[k] ?? '—'}</td><td>${cOk === null ? '—' : (cOk ? '✓' : '✗')}</td>`;
-    rhtml += `</tr>`;
-  }
-  rhtml += `</tbody></table>`;
+    rhtml += `<h3>Verification</h3>`;
+    rhtml += `<div class="matrix-wrap"><table><thead><tr><th>Zone</th><th>Σ Row</th><th>P<sub>i</sub></th><th>OK?</th><th>Σ Col</th><th>A<sub>j</sub></th><th>OK?</th></tr></thead><tbody>`;
+    const n = Math.max(production.length, attraction.length);
+    for (let k = 0; k < n; k++) {
+      const rs = rounded.rowSums[k], cs = rounded.colSums[k];
+      const rOk = rs !== undefined ? Math.abs(rs - production[k]) < 0.5 : null;
+      const cOk = cs !== undefined ? Math.abs(cs - attraction[k]) < 0.5 : null;
+      rhtml += `<tr><td class="row-label">Zone ${k + 1}</td>`;
+      rhtml += `<td>${rs ?? '—'}</td><td>${production[k] ?? '—'}</td><td>${rOk === null ? '—' : (rOk ? '<span class="badge good">✓</span>' : '<span class="badge bad">✗</span>')}</td>`;
+      rhtml += `<td>${cs ?? '—'}</td><td>${attraction[k] ?? '—'}</td><td>${cOk === null ? '—' : (cOk ? '<span class="badge good">✓</span>' : '<span class="badge bad">✗</span>')}</td>`;
+      rhtml += `</tr>`;
+    }
+    rhtml += `</tbody></table></div>`;
 
-  rhtml += `<div class="${rounded.rowOk && rounded.colOk ? 'success' : 'error'}" style="margin-top:10px">`;
-  rhtml += rounded.rowOk && rounded.colOk
-    ? `✓ All row totals and column totals verified. Grand total = ${sum(rounded.matrix.flat())}.`
-    : `⚠ Some totals could not be matched — check input consistency.`;
-  rhtml += `</div>`;
+    rhtml += `<div class="${rounded.rowOk && rounded.colOk ? 'success' : 'error'}" style="margin-top:12px">`;
+    rhtml += rounded.rowOk && rounded.colOk
+      ? `✓ All row and column totals verified. Grand total = ${sum(rounded.matrix.flat())}.`
+      : `⚠ Some totals could not be matched — check input consistency.`;
+    rhtml += `</div>`;
 
-  // Export buttons
-  rhtml += `<div class="actions" style="margin-top:16px">`;
-  rhtml += `<button onclick="copyJSON()" class="secondary">Copy Results as JSON</button>`;
-  rhtml += `<button onclick="downloadJSON()" class="secondary">Download JSON</button>`;
-  rhtml += `</div>`;
+    rhtml += `<div class="actions" style="margin-top:16px">`;
+    rhtml += `<button onclick="copyJSON()" class="secondary">📋 Copy JSON</button>`;
+    rhtml += `<button onclick="downloadJSON()" class="secondary">⬇ Download JSON</button>`;
+    rhtml += `</div>`;
 
-  $('roundingBox').innerHTML = rhtml;
+    $('roundingBox').innerHTML = rhtml;
+    window.__furnessResult = { result, rounded, base, production, attraction };
 
-  // store for export
-  window.__furnessResult = { result, rounded, base, production, attraction };
-
-  $('results-section').classList.remove('hidden');
-  $('results-section').scrollIntoView({ behavior: 'smooth' });
+    $('results-section').classList.remove('hidden');
+    $('results-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('validationMsg').innerHTML = '';
+  }, 50);
 }
 
 /* ============================================================
@@ -644,85 +1079,48 @@ function calculate() {
    ============================================================ */
 function resultJSON() {
   const { result, rounded, base, production, attraction } = window.__furnessResult;
-  return {
-    base,
-    production,
-    attraction,
-    iterations: result.iterations,
-    converged: result.converged,
-    finalFractional: result.finalMatrix,
-    finalInteger: rounded.matrix,
-    rowSums: rounded.rowSums,
-    colSums: rounded.colSums,
-    rowOk: rounded.rowOk,
-    colOk: rounded.colOk
-  };
+  return { base, production, attraction, iterations: result.iterations, converged: result.converged,
+    finalFractional: result.finalMatrix, finalInteger: rounded.matrix,
+    rowSums: rounded.rowSums, colSums: rounded.colSums, rowOk: rounded.rowOk, colOk: rounded.colOk };
 }
-
 function copyJSON() {
   const text = JSON.stringify(resultJSON(), null, 2);
-  navigator.clipboard.writeText(text).then(() => {
-    alert('Results copied to clipboard as JSON.');
-  }).catch(() => {
-    prompt('Copy this JSON:', text);
-  });
+  navigator.clipboard.writeText(text).then(() => alert('Results copied as JSON.')).catch(() => prompt('Copy JSON:', text));
 }
-
 function downloadJSON() {
   const text = JSON.stringify(resultJSON(), null, 2);
   const blob = new Blob([text], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url;
-  a.download = 'furness-results.json';
-  a.click();
+  a.href = url; a.download = 'furness-results.json'; a.click();
   URL.revokeObjectURL(url);
 }
 
 /* ============================================================
-   DEMO DATA (the assignment values)
+   DEMO
    ============================================================ */
 function loadDemo() {
-  $('numRows').value = 3;
-  $('numCols').value = 3;
-  $('tolerance').value = 0.1;
+  $('numRows').value = 3; $('numCols').value = 3; $('tolerance').value = 0.1;
   buildInputTables();
-
-  const base = [
-    [250, 150, 100],
-    [100, 250, 150],
-    [150, 100, 350]
-  ];
-  const prod = [650, 550, 700];
-  const attr = [600, 650, 650];
-
-  document.querySelectorAll('.base-cell').forEach(el => {
-    el.value = base[+el.dataset.i][+el.dataset.j];
-  });
-  document.querySelectorAll('.prod-cell').forEach(el => {
-    el.value = prod[+el.dataset.i];
-  });
-  document.querySelectorAll('.attr-cell').forEach(el => {
-    el.value = attr[+el.dataset.j];
-  });
+  const base = [[250,150,100],[100,250,150],[150,100,350]];
+  const prod = [650,550,700], attr = [600,650,650];
+  document.querySelectorAll('.base-cell').forEach(el => el.value = base[+el.dataset.i][+el.dataset.j]);
+  document.querySelectorAll('.prod-cell').forEach(el => el.value = prod[+el.dataset.i]);
+  document.querySelectorAll('.attr-cell').forEach(el => el.value = attr[+el.dataset.j]);
 }
 
 /* ============================================================
-   EVENT WIRING
+   EVENTS
    ============================================================ */
 $('buildBtn').addEventListener('click', buildInputTables);
 $('calcBtn').addEventListener('click', calculate);
+$('demoBtn').addEventListener('click', loadDemo);
 $('resetBtn').addEventListener('click', () => {
   $('data-section').classList.add('hidden');
   $('results-section').classList.add('hidden');
   $('validationMsg').innerHTML = '';
 });
-$('demoBtn').addEventListener('click', loadDemo);
-
-// auto-build on load
-window.addEventListener('DOMContentLoaded', () => {
-  buildInputTables();
-});
+window.addEventListener('DOMContentLoaded', buildInputTables);
 </script>
 </body>
 </html>
